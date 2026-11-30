@@ -110,31 +110,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ==================================================================
-  // ANIMACIÓN ENTRADA: Sección Mapa Interactivo 2D
-  // ==================================================================
-  const seccionMapa = document.getElementById("seccion-mapa");
-  if (seccionMapa && typeof ScrollTrigger !== "undefined") {
-    const mapaCard = document.getElementById("mapa-escena")?.parentElement;
-    if (mapaCard) {
-      gsap.from(mapaCard, {
-        scrollTrigger: {
-          trigger: seccionMapa,
-          start: "top 85%",
-          toggleActions: "play none none none",
-          onEnter: () => {
-            setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 150);
-          }
-        },
-        opacity: 0,
-        y: mov(16),
-        duration: 0.5,
-        ease: "power4.out",
-        clearProps: "transform,opacity"
-      });
-    }
-  }
-
-  // ==================================================================
   // ENTRADAS DE SECCIÓN: una entrada por contenedor, una sola vez
   // ==================================================================
   if (typeof ScrollTrigger !== "undefined") {

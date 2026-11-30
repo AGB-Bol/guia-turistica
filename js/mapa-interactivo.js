@@ -1,34 +1,33 @@
 /**
  * ============================================================================
- * GUÍA INTERNACIONAL DE TURISMO - MAPA INTERACTIVO DE AMÉRICA (SVG)
+ * GUÍA INTERNACIONAL DE TURISMO - MAPA INTERACTIVO DEL MUNDO (SVG)
  * ============================================================================
  * Sin librerías externas (solo JS nativo + CSS en css/mapa-interactivo.css).
  *
  * Flujo:
- *  1) Entrada: al llegar a la sección los contornos se dibujan, se rellenan y los
- *     países "despegan"; luego flotan con un vaivén suave.
- *  2) Hover (mapa o lista): el país se eleva y el panel muestra su información.
- *  3) Clic en un país: zoom animado hacia él.
- *       - Bolivia: aparecen los puntos de servicios turísticos (clic = ficha).
+ *  1) Vista mundial: todos los países; al pasar el cursor se ve el nombre.
+ *     El panel derecho muestra el resumen de Bolivia.
+ *  2) Clic en un país: zoom animado hacia él.
+ *       - Bolivia: 9 departamentos, puntos de servicios, filtros y lista.
+ *         Clic en un departamento = filtrar; clic en un punto = ficha en el panel.
  *       - Resto de países: se muestra la insignia "Próximamente".
- *  4) "Volver al mapa" / Esc: regresa a la vista de América.
+ *  3) "Volver al mapa" / Esc: regresa a la vista mundial.
  *
- * Datos: data/mapa-datos.js (países, banderas, servicios) y data/mapa-geo.js.
- * Globales que se mantienen: abrirModalLugar, ocultarModalLugar,
- * enfocarBolivia, volverAlMundo.
+ * Datos: data/mapa-datos.js (países con ficha, banderas, servicios) y
+ * data/mapa-geo.js (contornos). Globales: enfocarBolivia, volverAlMundo.
  */
 
 (function () {
   "use strict";
 
   var GEO = window.MAPA_GEO;
-  var PAISES = window.MAPA_PAISES;
+  var INFO = window.MAPA_PAISES || [];
+  var PAISES = [];
   var BANDERAS = window.MAPA_BANDERAS || {};
   var LUGARES = window.MARCADORES_TURISMO || [];
 
   var escena = document.getElementById("mapa-escena");
   var svg = document.getElementById("mapa-svg");
-  var lista = document.getElementById("mapa-lista");
   var panel = document.getElementById("mapa-panel");
   var lienzo = document.getElementById("mapa-lienzo");
   var capaPuntos = document.getElementById("mapa-puntos");
@@ -74,97 +73,40 @@
   // ==========================================================================
   // 1. CONSTRUCCIÓN DEL SVG
   // ==========================================================================
+  var gDeps = null;
+
   function construir() {
     svg.setAttribute("viewBox", "0 0 " + GEO.W + " " + GEO.H);
 
     var defs = el("defs", {}, svg);
-    var blur = el("filter", { id: "gm-blur", x: "-25%", y: "-25%", width: "150%", height: "150%" }, defs);
-    el("feGaussianBlur", { stdDeviation: 5 }, blur);
-
-    // Bandera de Bolivia (rojo / amarillo / verde) como relleno del país
-    var grad = el("linearGradient", { id: "gm-bandera", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-    [["0", "#D52B1E"], ["0.3333", "#D52B1E"], ["0.3333", "#F9E300"], ["0.6666", "#F9E300"], ["0.6666", "#007934"], ["1", "#007934"]].forEach(function (s) {
-      el("stop", { offset: s[0], "stop-color": s[1] }, grad);
+    // Bandera de Bolivia como relleno: coordenadas del mapa, para que sea
+    // continua a través de los 9 departamentos
+    var bo = porId.bo.bb;
+    var grad = el("linearGradient", { id: "gm-bandera", gradientUnits: "userSpaceOnUse", x1: 0, y1: bo[1], x2: 0, y2: bo[1] + bo[3] }, defs);
+    [["0", "#D52B1E"], ["0.3333", "#D52B1E"], ["0.3333", "#F9E300"], ["0.6666", "#F9E300"], ["0.6666", "#007934"], ["1", "#007934"]].forEach(function (x) {
+      el("stop", { offset: x[0], "stop-color": x[1] }, grad);
     });
 
-    // Estrellitas de fondo (decorativas)
-    var gEstrellas = el("g", { "class": "gm-estrellas" }, svg);
-    var semilla = 7;
-    function azar() { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; }
-    for (var i = 0; i < 34; i++) {
-      var e = el("circle", { cx: (azar() * GEO.W).toFixed(1), cy: (azar() * GEO.H).toFixed(1), r: (0.5 + azar() * 1.1).toFixed(2), "class": "gm-estrella" }, gEstrellas);
-      e.style.animationDelay = (azar() * 4).toFixed(2) + "s";
-      e.style.animationDuration = (2.5 + azar() * 3).toFixed(2) + "s";
-    }
+    var gPaises = el("g", { "class": "gm-paises" }, svg);
+    el("path", { d: porId.bo.d, "class": "gm-halo" }, gPaises);
 
-    el("path", { d: GEO.fondo, "class": "gm-fondo" }, svg); // países no interactivos
-    var gSombras = el("g", { "class": "gm-sombras" }, svg);
-    var gVis = el("g", { "class": "gm-paises" }, svg);
-    var gEtq = el("g", { "class": "gm-etqs" }, svg);
-    var gHit = el("g", { "class": "gm-hits" }, svg);
-    svg._gVis = gVis;
-    svg._gHit = gHit;
-
-    // De norte a sur: el país que se eleva queda por encima de sus vecinos del norte
-    var orden = PAISES.slice().sort(function (a, b) { return GEO.paises[a.id].c[1] - GEO.paises[b.id].c[1]; });
-
-    orden.forEach(function (p) {
-      var g = GEO.paises[p.id];
-      var esBo = p.id === "bo";
-      p.d = g.d;
-      p.c = g.c;
-      p.activo = p.estado === "activo";
-
-      if (esBo) { // resplandor pulsante bajo Bolivia
-        p.halo = el("path", { d: p.d, "class": "gm-halo", filter: "url(#gm-blur)" }, gSombras);
+    // Bolivia al final para que quede por encima de sus vecinos
+    PAISES.slice().sort(function (a, b) { return (a.id === "bo") - (b.id === "bo"); }).forEach(function (p) {
+      var attrs = { d: p.d, "class": p.id === "bo" ? "gm-pais gm-pais--bo" : "gm-pais" };
+      // Con teclado solo se recorren los países que tienen ficha propia
+      if (p.conFicha) {
+        attrs.role = "button";
+        attrs.tabindex = 0;
+        attrs["aria-label"] = p.nombre + (p.activo ? ": ver servicios turísticos" : ": próximamente");
       }
-      p.sombra = el("path", { d: p.d, "class": "gm-sombra", filter: "url(#gm-blur)" }, gSombras);
-
-      // idle (vaivén JS) > lift (elevación CSS) > grosor + cara
-      p.idle = el("g", { "class": "gm-idle" }, gVis);
-      p.lift = el("g", { "class": "gm-lift gm-lift--pais" }, p.idle);
-      p.grosor = el("path", { d: p.d, "class": "gm-grosor" + (esBo ? " gm-grosor--bo" : "") }, p.lift);
-      p.cara = el("path", { d: p.d, "class": "gm-cara" + (esBo ? " gm-cara--bo" : "") }, p.lift);
-
-      if (esBo) {
-        // Brillo que barre la bandera + pulso sobre Sucre
-        var clip = el("clipPath", { id: "gm-clip-bo" }, defs);
-        el("path", { d: p.d }, clip);
-        var gBrillo = el("g", { "clip-path": "url(#gm-clip-bo)", "pointer-events": "none" }, p.lift);
-        el("rect", { x: -60, y: 300, width: 34, height: 130, "class": "gm-brillo" }, gBrillo);
-        p.radar = el("circle", { cx: GEO.sucre[0], cy: GEO.sucre[1], r: 3, "class": "gm-radar" }, p.lift);
-        el("circle", { cx: GEO.sucre[0], cy: GEO.sucre[1], r: 2, "class": "gm-punto-sucre" }, p.lift);
-      }
-
-      // Etiqueta (sube junto con el país)
-      var l = p.lab || {};
-      p.etqIdle = el("g", { "class": "gm-etq-g gm-idle" }, gEtq);
-      p.etqLift = el("g", { "class": "gm-lift" }, p.etqIdle);
-      var x = p.c[0] + (l.dx || 0), y = p.c[1] + (l.dy || 0);
-      var t = el("text", { x: x, y: y, "class": "gm-etq" + (esBo ? " gm-etq--bo" : "") }, p.etqLift);
-      t.style.fontSize = (l.tam || 13) + "px";
-      if (l.vertical) t.setAttribute("transform", "rotate(-90 " + x + " " + y + ")");
-      t.textContent = p.nombre;
-
-      // Zona clicable fija (no se mueve con el vuelo → el hover no parpadea)
-      p.link = el("g", {
-        "class": "gm-link", role: "button", tabindex: 0,
-        "aria-label": p.nombre + (p.activo ? ": ver servicios turísticos" : ": próximamente")
-      }, gHit);
-      el("path", { d: p.d, "class": "gm-hit" }, p.link);
+      p.path = el("path", attrs, gPaises);
+      el("title", {}, p.path).textContent = p.nombre;
     });
 
-    // Lista de países (orden original; Bolivia primero)
-    PAISES.forEach(function (p) {
-      var it = document.createElement("button");
-      it.type = "button";
-      it.className = "gm-item" + (p.id === "bo" ? " gm-item--bo" : "");
-      it.innerHTML =
-        bandera(p.id) +
-        "<span class=\"gm-item-nombre\">" + esc(p.nombre) + "</span>" +
-        "<span class=\"gm-item-estado " + (p.activo ? "is-ok" : "is-pronto") + "\">" + (p.activo ? "Disponible" : "Pronto") + "</span>";
-      lista.appendChild(it);
-      p.item = it;
+    gDeps = el("g", { "class": "gm-deps" }, svg);
+    GEO.departamentos.forEach(function (d) {
+      var path = el("path", { d: d.d, "class": "gm-dep", role: "button", tabindex: -1, "data-dep": d.n, "aria-label": "Filtrar por " + d.n }, gDeps);
+      el("title", {}, path).textContent = d.n;
     });
   }
 
@@ -217,7 +159,7 @@
   }
 
   // ==========================================================================
-  // 3. ESTADO: país activo (hover) y país enfocado (zoom)
+  // 3. ESTADO: país mostrado en el panel y país enfocado (zoom)
   // ==========================================================================
   var porId = {};
   var activoId = null;
@@ -226,101 +168,205 @@
   function activar(id) {
     if (id === activoId) return;
     activoId = id;
-    PAISES.forEach(function (q) {
-      var on = q.id === id;
-      [q.cara, q.lift, q.etqLift, q.sombra, q.item, q.halo].forEach(function (n) {
-        if (n && n.classList) n.classList.toggle("is-activo", on);
-      });
-    });
     pintarPanel(porId[id]);
   }
 
   // ---- Panel de información ----
-  function pintarPanel(p) {
+  // Tres vistas: resumen (mapa general), lista con filtros (zoom) y ficha de un lugar.
+  var filtro = { departamento: "", tipo: "" };
+  var lugarId = null;
+  var pagina = 0;
+  var POR_PAGINA = 5; // la lista nunca necesita barra de desplazamiento
+
+  function reiniciarSeleccion() {
+    filtro = { departamento: "", tipo: "" };
+    lugarId = null;
+    pagina = 0;
+  }
+
+  function departamentosDe(l) {
+    return String(l.departamento || "").split("/").map(function (d) { return d.trim(); }).filter(Boolean);
+  }
+
+  function unicos(valores) {
+    return valores.filter(function (v, i) { return v && valores.indexOf(v) === i; }).sort(function (a, b) { return a.localeCompare(b, "es"); });
+  }
+
+  function cumpleFiltro(l) {
+    return (!filtro.departamento || departamentosDe(l).indexOf(filtro.departamento) >= 0) &&
+      (!filtro.tipo || l.tipo === filtro.tipo);
+  }
+
+  function vistaResumen(p, lugares) {
+    var deps = unicos([].concat.apply([], lugares.map(departamentosDe)));
+    var tipos = unicos(lugares.map(function (l) { return l.tipo; }));
+    var html = '<p class="gm-texto">' + lugares.length + " servicios turísticos en " + deps.length + " departamentos.</p>" +
+      '<div class="gm-tags">' + tipos.map(function (t) {
+        var n = lugares.filter(function (l) { return l.tipo === t; }).length;
+        return "<span>" + esc(t) + " · " + n + "</span>";
+      }).join("") + "</div>";
+    return html + '<button type="button" class="gm-cta">Explorar ' + esc(p.nombre) + " en el mapa</button>";
+  }
+
+  function selector(campo, titulo, opciones) {
+    return '<label class="gm-filtro"><span>' + titulo + '</span><select data-filtro="' + campo + '">' +
+      '<option value="">Todos</option>' +
+      opciones.map(function (o) {
+        return '<option value="' + esc(o) + '"' + (filtro[campo] === o ? " selected" : "") + ">" + esc(o) + "</option>";
+      }).join("") + "</select></label>";
+  }
+
+  function vistaLista(lugares) {
+    var visibles = lugares.filter(cumpleFiltro);
+    var paginas = Math.max(1, Math.ceil(visibles.length / POR_PAGINA));
+    pagina = Math.min(pagina, paginas - 1);
+    var tanda = visibles.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA);
+
+    return '<div class="gm-filtros">' +
+      selector("departamento", "Departamento", unicos(GEO.departamentos.map(function (d) { return d.n; }))) +
+      selector("tipo", "Tipo", unicos(lugares.map(function (l) { return l.tipo; }))) +
+      "</div>" +
+      '<span class="gm-sub">' + visibles.length + " de " + lugares.length + " servicios</span>" +
+      (tanda.length
+        ? '<ul class="gm-lugares">' + tanda.map(function (l) {
+          return '<li><button type="button" class="gm-lugar" data-id="' + esc(l.id) + '" title="' + esc(l.nombre) + '">' +
+            '<span class="gm-lugar-dot"></span>' +
+            '<span class="gm-lugar-txt"><strong>' + esc(l.nombre) + "</strong><small>" + esc(l.tipo) + " · " + esc(l.departamento) + "</small></span>" +
+            '<span class="gm-lugar-flecha" aria-hidden="true">→</span></button></li>';
+        }).join("") + "</ul>"
+        : '<p class="gm-texto">No hay servicios con esos filtros.</p>') +
+      (paginas > 1
+        ? '<div class="gm-paginas">' +
+          '<button type="button" data-pagina="-1" aria-label="Página anterior"' + (pagina === 0 ? " disabled" : "") + ">←</button>" +
+          "<span>" + (pagina + 1) + " / " + paginas + "</span>" +
+          '<button type="button" data-pagina="1" aria-label="Página siguiente"' + (pagina === paginas - 1 ? " disabled" : "") + ">→</button></div>"
+        : "");
+  }
+
+  function vistaFicha(l) {
+    var tel = String(l.contacto || "").replace(/\s+/g, "");
+    return '<button type="button" class="gm-atras">← Volver a la lista</button>' +
+      (l.imagen ? '<img class="gm-ficha-img" src="' + esc(l.imagen) + '" alt="' + esc(l.nombre) + '">' : "") +
+      '<span class="gm-sub">' + esc(l.categoria) + " · " + esc(l.departamento) + "</span>" +
+      '<h4 class="gm-ficha-nombre" tabindex="-1">' + esc(l.nombre) + "</h4>" +
+      '<p class="gm-texto gm-resumen">' + esc(l.resumen) + "</p>" +
+      '<div class="gm-tags">' + (l.servicios || []).slice(0, 3).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>" +
+      (l.precioReferencial ? '<strong class="gm-precio">' + esc(l.precioReferencial) + "</strong>" : "") +
+      '<div class="gm-acciones">' +
+      (tel ? '<a class="gm-accion" href="tel:' + esc(tel) + '">' + esc(l.contacto) + "</a>" : "") +
+      '<a class="gm-accion gm-accion--fuerte" href="' + esc(l.enlace || "hoteles.html") + '">Ver catálogo →</a>' +
+      "</div>";
+  }
+
+  function cadaUno(selectorCss, fn) {
+    Array.prototype.forEach.call(panel.querySelectorAll(selectorCss), fn);
+  }
+
+  function pintarPanel(p, sinAnimar) {
     var lugares = lugaresDe(p);
+    var lugar = zoomId ? lugares.filter(function (l) { return l.id === lugarId; })[0] : null;
     var html =
-      '<div class="gm-panel-cab">' + bandera(p.id) +
+      '<div class="gm-panel-cab">' + (BANDERAS[p.id] ? bandera(p.id) : "") +
       "<div><h3>" + esc(p.nombre) + "</h3><small>" + esc(p.oficial) + "</small></div></div>";
 
     if (p.activo) {
-      html += '<span class="gm-badge gm-badge--ok"><i></i>' + lugares.length + " servicios turísticos disponibles</span>";
-      html += '<ul class="gm-lugares">' + lugares.map(function (l) {
-        return '<li><button type="button" class="gm-lugar" data-id="' + esc(l.id) + '">' +
-          '<span class="gm-lugar-dot"></span>' +
-          "<span><strong>" + esc(l.nombre) + "</strong><small>" + esc(l.categoria) + " · " + esc(l.departamento) + "</small></span>" +
-          '<span class="gm-lugar-flecha" aria-hidden="true">→</span></button></li>';
-      }).join("") + "</ul>";
-      if (!zoomId) html += '<button type="button" class="gm-cta">Explorar ' + esc(p.nombre) + " en el mapa</button>";
+      html += lugar ? vistaFicha(lugar) : zoomId ? vistaLista(lugares) : vistaResumen(p, lugares);
     } else {
       html += '<span class="gm-badge gm-badge--pronto"><i></i>Próximamente</span>';
       html += '<p class="gm-texto">Estamos preparando la guía de servicios turísticos de ' + esc(p.nombre) + ". Muy pronto podrás encontrar aquí hoteles, agencias y más.</p>";
-      html += '<span class="gm-sub">Destinos que vendrán</span><div class="gm-tags">' +
-        (p.destinos || []).map(function (d) { return "<span>" + esc(d) + "</span>"; }).join("") + "</div>";
+      if (p.destinos) {
+        html += '<span class="gm-sub">Destinos que vendrán</span><div class="gm-tags">' +
+          p.destinos.map(function (d) { return "<span>" + esc(d) + "</span>"; }).join("") + "</div>";
+      }
     }
 
     panel.setAttribute("data-pais", p.id);
     panel.innerHTML = html;
 
-    var cta = panel.querySelector(".gm-cta");
-    if (cta) cta.addEventListener("click", function () { enfocar(p.id); });
-
-    Array.prototype.forEach.call(panel.querySelectorAll(".gm-lugar"), function (b) {
-      var lugar = LUGARES.filter(function (l) { return l.id === b.getAttribute("data-id"); })[0];
+    cadaUno("[data-pagina]", function (b) {
       b.addEventListener("click", function () {
-        if (!zoomId) enfocar(p.id);
-        else window.abrirModalLugar(lugar);
+        var paso = Number(b.getAttribute("data-pagina"));
+        pagina += paso;
+        pintarPanel(p, true);
+        var foco = panel.querySelector('[data-pagina="' + paso + '"]:not(:disabled)') || panel.querySelector("[data-pagina]:not(:disabled)");
+        if (foco) foco.focus();
       });
-      b.addEventListener("mouseenter", function () { resaltarPunto(lugar.id, true); });
-      b.addEventListener("mouseleave", function () { resaltarPunto(lugar.id, false); });
     });
 
-    if (puedeAnimar) {
+    cadaUno(".gm-cta", function (b) { b.addEventListener("click", function () { enfocar(p.id); }); });
+    cadaUno(".gm-atras", function (b) { b.addEventListener("click", function () { elegirLugar(null); }); });
+    cadaUno("[data-filtro]", function (sel) {
+      sel.addEventListener("change", function () {
+        var campo = sel.getAttribute("data-filtro");
+        filtro[campo] = sel.value;
+        pagina = 0;
+        pintarPanel(p, true);
+        filtrarPuntos();
+        marcarDepartamento();
+        panel.querySelector('[data-filtro="' + campo + '"]').focus();
+      });
+    });
+    cadaUno(".gm-lugar", function (b) {
+      var id = b.getAttribute("data-id");
+      b.addEventListener("click", function () { elegirLugar(id); });
+      b.addEventListener("mouseenter", function () { resaltarPunto(id, true); });
+      b.addEventListener("mouseleave", function () { resaltarPunto(id, false); });
+    });
+
+    if (puedeAnimar && !sinAnimar) {
       Array.prototype.forEach.call(panel.children, function (n, i) {
         animar(n, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
-          { duration: 380, delay: i * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+          { duration: 300, delay: i * 40, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
       });
+    }
+  }
+
+  // Muestra la ficha de un lugar en el panel (null = volver a la lista)
+  function elegirLugar(id) {
+    var anterior = lugarId;
+    lugarId = id;
+    pintarPanel(porId[zoomId]);
+    marcarPunto();
+
+    var foco = panel.querySelector(id ? ".gm-ficha-nombre" : '.gm-lugar[data-id="' + anterior + '"]');
+    if (foco) foco.focus({ preventScroll: true });
+    // En pantallas angostas el panel queda debajo del mapa
+    if (id && window.matchMedia("(max-width: 1023px)").matches) {
+      panel.scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "nearest" });
     }
   }
 
   // ==========================================================================
   // 4. ENFOCAR (zoom) / VOLVER
   // ==========================================================================
+  // Cilíndrica de Miller: la misma que usa data/mapa-geo.js
   function proyectar(lat, lng) {
-    // Mercator calibrado con Bolivia (contorno real) → válido para todo el mapa
-    function merc(l) { return Math.log(Math.tan(Math.PI / 4 + (l * Math.PI) / 360)); }
-    var N = merc(-9.761988), S = merc(-22.872919);
-    return [
-      341.5 + (lng + 69.590424) * 7.02941,
-      315.9 + ((merc(lat) - N) * (413.1 - 315.9)) / (S - N)
-    ];
+    function miller(v) { return 1.25 * Math.log(Math.tan(Math.PI / 4 + (0.4 * v * Math.PI) / 180)); }
+    return [(lng + 180) * GEO.W / 360, (miller(GEO.latMax) - miller(lat)) * GEO.W / (2 * Math.PI)];
+  }
+
+  function vistaPais(p) {
+    return vistaPara(p.bb[0], p.bb[1], p.bb[2], p.bb[3], 0.3, 18);
   }
 
   function enfocar(id) {
     var p = porId[id];
     if (!p || zoomId === id) return;
     zoomId = id;
+    reiniciarSeleccion();
 
     quitarPuntos(true);
     ocultarAviso(true);
-    detenerFlotar();
-    inclinar(0, 0);
 
     activoId = null;
     activar(id);
     escena.classList.add("gm-zoom");
-    PAISES.forEach(function (q) {
-      var otro = q.id !== id;
-      [q.idle, q.etqIdle, q.sombra, q.halo].forEach(function (n) { if (n) n.classList.toggle("gm-oculto", otro); });
-      q.link.setAttribute("tabindex", "-1");
-      q.item.classList.toggle("is-sel", !otro);
-    });
-    svg._gVis.appendChild(p.idle); // el país enfocado queda por encima de sus vecinos
+    escena.classList.toggle("gm-zoom-bo", id === "bo");
+    p.path.classList.add("is-enfocado");
+    marcarDepartamento();
     if (btnVolver) btnVolver.hidden = false;
 
-    var bb = p.cara.getBBox();
-    var destino = vistaPara(bb.x, bb.y, bb.width, bb.height, 0.55, 70);
-    escena.style.setProperty("--gm-esc", (destino[2] / svg.clientWidth).toFixed(4));
-    irA(destino, 1200, function () {
+    irA(vistaPais(p), 650, function () {
       if (zoomId !== id) return;
       if (p.activo) mostrarPuntos(p); else mostrarAviso(p);
     });
@@ -328,28 +374,40 @@
 
   function volver() {
     if (!zoomId) return;
+    porId[zoomId].path.classList.remove("is-enfocado");
     zoomId = null;
+    reiniciarSeleccion();
     quitarPuntos(false);
     ocultarAviso(false);
-    escena.classList.remove("gm-zoom");
-    PAISES.forEach(function (q) {
-      [q.idle, q.etqIdle, q.sombra, q.halo].forEach(function (n) { if (n) n.classList.remove("gm-oculto"); });
-      q.link.setAttribute("tabindex", "0");
-      q.item.classList.remove("is-sel");
-    });
-    reordenarCapas();
+    escena.classList.remove("gm-zoom", "gm-zoom-bo");
+    marcarDepartamento();
     if (btnVolver) btnVolver.hidden = true;
-    pintarPanel(porId[activoId]);
-    irA(vistaMundo(), 1100, function () { if (!zoomId) iniciarFlotar(); });
+    activoId = null;
+    activar("bo");
+    irA(vistaMundo(), 600);
   }
 
-  function reordenarCapas() {
-    PAISES.slice().sort(function (a, b) { return a.c[1] - b.c[1]; }).forEach(function (q) { svg._gVis.appendChild(q.idle); });
+  // ---- Departamentos ----
+  function marcarDepartamento() {
+    Array.prototype.forEach.call(gDeps.children, function (d) {
+      d.classList.toggle("is-elegido", d.getAttribute("data-dep") === filtro.departamento);
+      d.setAttribute("tabindex", zoomId === "bo" ? "0" : "-1");
+    });
+  }
+
+  function elegirDepartamento(nombre) {
+    filtro.departamento = filtro.departamento === nombre ? "" : nombre;
+    lugarId = null;
+    pagina = 0;
+    pintarPanel(porId[zoomId], true);
+    filtrarPuntos();
+    marcarPunto();
+    marcarDepartamento();
   }
 
   // ---- Puntos de servicios (Bolivia) ----
-  function posicionEnPantalla(p, x, y) {
-    var m = p.lift.getScreenCTM();
+  function posicionEnPantalla(x, y) {
+    var m = svg.getScreenCTM();
     var pt = svg.createSVGPoint();
     pt.x = x; pt.y = y;
     var s = pt.matrixTransform(m);
@@ -363,24 +421,26 @@
       var xy = proyectar(l.lat, l.lng);
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "gm-punto gm-punto--" + (l.etiqueta || "abajo");
+      b.className = "gm-punto";
       b.setAttribute("data-id", l.id);
       b.setAttribute("aria-label", "Ver " + l.nombre);
+      b.title = l.nombre;
       b._xy = xy;
       b.style.setProperty("--i", i);
       b.innerHTML =
         '<span class="gm-punto-in"><span class="gm-punto-ping"></span>' +
-        '<span class="gm-punto-core"><i></i></span>' +
-        '<span class="gm-punto-label">' + esc(l.nombre) + "</span></span>";
-      b.addEventListener("click", function (ev) { ev.stopPropagation(); window.abrirModalLugar(l); });
+        '<span class="gm-punto-core"><i></i></span></span>';
+      b.addEventListener("click", function (ev) { ev.stopPropagation(); elegirLugar(l.id); });
       capaPuntos.appendChild(b);
     });
-    ubicarPuntos(p);
+    ubicarPuntos();
+    filtrarPuntos();
+    marcarPunto();
   }
 
-  function ubicarPuntos(p) {
+  function ubicarPuntos() {
     Array.prototype.forEach.call(capaPuntos.children, function (b) {
-      var s = posicionEnPantalla(p, b._xy[0], b._xy[1]);
+      var s = posicionEnPantalla(b._xy[0], b._xy[1]);
       b.style.left = s[0].toFixed(1) + "px";
       b.style.top = s[1].toFixed(1) + "px";
     });
@@ -399,6 +459,21 @@
   function resaltarPunto(id, on) {
     var b = capaPuntos.querySelector('[data-id="' + id + '"]');
     if (b) b.classList.toggle("is-resaltado", on);
+  }
+
+  function filtrarPuntos() {
+    Array.prototype.forEach.call(capaPuntos.children, function (b) {
+      var l = LUGARES.filter(function (x) { return x.id === b.getAttribute("data-id"); })[0];
+      b.hidden = !cumpleFiltro(l);
+    });
+  }
+
+  function marcarPunto() {
+    Array.prototype.forEach.call(capaPuntos.children, function (b) {
+      var on = b.getAttribute("data-id") === lugarId;
+      b.classList.toggle("is-elegido", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
   }
 
   // ---- Insignia "Próximamente" ----
@@ -420,130 +495,58 @@
   }
 
   // ==========================================================================
-  // 5. ANIMACIONES: entrada, flotación e inclinación
+  // 5. ANIMACIÓN DE ENTRADA
   // ==========================================================================
-  var flotando = [];
-
-  function iniciarFlotar() {
-    if (!puedeAnimar || flotando.length) return;
-    PAISES.forEach(function (p, i) {
-      [p.idle, p.etqIdle].forEach(function (n) {
-        var a = animar(n, [{ transform: "translateY(0px)" }, { transform: "translateY(-3px)" }],
-          { duration: 2600 + (i % 4) * 380, delay: -i * 330, direction: "alternate", iterations: Infinity, easing: "ease-in-out" });
-        if (a) flotando.push(a);
-      });
-    });
-  }
-
-  function detenerFlotar() {
-    flotando.forEach(function (a) { a.cancel(); });
-    flotando = [];
-  }
-
   function entrada() {
-    if (!puedeAnimar) { escena.classList.remove("gm-pre"); iniciarFlotar(); return; }
-    var anims = [];
-    function A(nodo, kf, op) {
-      op.fill = "both";
-      var a = animar(nodo, kf, op);
-      if (a) anims.push(a);
-    }
-    var fuera = "cubic-bezier(.16,1,.3,1)";
-
-    A(svg.querySelector(".gm-fondo"), [{ opacity: 0 }, { opacity: 1 }], { duration: 800 });
-    A(svg.querySelector(".gm-estrellas"), [{ opacity: 0 }, { opacity: 1 }], { duration: 1200, delay: 200 });
-
-    // Bolivia aparece primero; los demás países despegan uno tras otro
-    var rebote = "cubic-bezier(.34,1.56,.64,1)";
-    PAISES.forEach(function (p, i) {
-      var d = i === 0 ? 200 : 1100 + (i - 1) * 170;
-      [p.idle, p.etqIdle].forEach(function (n) {
-        A(n, [{ opacity: 0, transform: "translateY(46px) scale(.92)" }, { opacity: 1, transform: "none" }], { duration: 1000, delay: d, easing: rebote });
-      });
-      A(p.sombra, [{ opacity: 0 }, { opacity: 0.55 }], { duration: 800, delay: d + 200 });
-    });
-
-    Array.prototype.forEach.call(lista.children, function (n, i) {
-      A(n, [{ opacity: 0, transform: "translateX(-24px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 500 + i * 60, easing: fuera });
-    });
-    A(panel, [{ opacity: 0, transform: "translateX(24px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 900, easing: fuera });
-
-    Promise.all(anims.map(function (a) { return a.finished.catch(function () {}); })).then(function () {
-      escena.classList.remove("gm-pre");
-      anims.forEach(function (a) { a.cancel(); });
-      if (!zoomId) iniciarFlotar();
-    });
-  }
-
-  // Inclinación 3D sutil siguiendo el cursor (solo en vista de América)
-  var inclinacion = { x: 0, y: 0 };
-  function inclinar(rx, ry) {
-    inclinacion.x = rx; inclinacion.y = ry;
-    svg.style.transform = rx || ry ? "perspective(1100px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)" : "";
+    escena.classList.remove("gm-pre");
+    animar(escena, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
   }
 
   // ==========================================================================
   // 6. EVENTOS
   // ==========================================================================
   function enlazar() {
-    PAISES.forEach(function (p, i) {
-      p.link.addEventListener("mouseenter", function () { if (!zoomId) activar(p.id); });
-      p.link.addEventListener("focus", function () { if (!zoomId) activar(p.id); });
-      p.link.addEventListener("click", function () { enfocar(p.id); });
-      p.link.addEventListener("keydown", function (e) {
+    PAISES.forEach(function (p) {
+      p.path.addEventListener("click", function () { enfocar(p.id); });
+      p.path.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enfocar(p.id); }
       });
+    });
 
-      p.item.addEventListener("mouseenter", function () { if (!zoomId) activar(p.id); });
-      p.item.addEventListener("focus", function () { if (!zoomId) activar(p.id); });
-      p.item.addEventListener("click", function () { enfocar(p.id); });
-      // Flechas ↑ ↓ / ← → para recorrer la lista como un menú de juego
-      p.item.addEventListener("keydown", function (e) {
-        var d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
-        if (!d) return;
-        e.preventDefault();
-        PAISES[(i + d + PAISES.length) % PAISES.length].item.focus();
+    Array.prototype.forEach.call(gDeps.children, function (d) {
+      var nombre = d.getAttribute("data-dep");
+      d.addEventListener("click", function () { elegirDepartamento(nombre); });
+      d.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegirDepartamento(nombre); }
       });
     });
 
     if (btnVolver) btnVolver.addEventListener("click", volver);
 
-    if (puedeAnimar && window.matchMedia("(hover: hover)").matches) {
-      lienzo.addEventListener("pointermove", function (e) {
-        if (zoomId) return;
-        var r = lienzo.getBoundingClientRect();
-        var nx = (e.clientX - r.left) / r.width - 0.5;
-        var ny = (e.clientY - r.top) / r.height - 0.5;
-        inclinar(-ny * 5, nx * 6);
-      });
-      lienzo.addEventListener("pointerleave", function () { inclinar(0, 0); });
-    }
-
     // Adaptación al tamaño del lienzo
-    var pendiente = 0;
+    var pendiente = 0, tam = "";
     function reajustar() {
+      var nuevo = lienzo.clientWidth + "x" + lienzo.clientHeight;
+      if (nuevo === tam) return; // sin cambio real: no cortar el zoom en curso
+      tam = nuevo;
       cancelAnimationFrame(pendiente);
       pendiente = requestAnimationFrame(function () {
-        if (zoomId) {
-          var p = porId[zoomId], bb = p.cara.getBBox();
-          cancelAnimationFrame(raf);
-          var v = vistaPara(bb.x, bb.y, bb.width, bb.height, 0.55, 70);
-          escena.style.setProperty("--gm-esc", (v[2] / svg.clientWidth).toFixed(4));
-          aplicarVista(v);
-          if (p.activo && capaPuntos.children.length) ubicarPuntos(p);
-        } else {
-          aplicarVista(vistaMundo());
-        }
+        cancelAnimationFrame(raf);
+        if (!zoomId) return aplicarVista(vistaMundo());
+        var p = porId[zoomId];
+        aplicarVista(vistaPais(p));
+        if (p.activo) (capaPuntos.children.length ? ubicarPuntos : mostrarPuntos)(p);
+        else mostrarAviso(p);
       });
     }
+    tam = lienzo.clientWidth + "x" + lienzo.clientHeight;
     if ("ResizeObserver" in window) new ResizeObserver(reajustar).observe(lienzo);
     else window.addEventListener("resize", reajustar);
 
     // Esc: cierra la ficha y, si no hay ficha abierta, vuelve al mapa
     window.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      var modal = document.getElementById("modal-lugar-mapa");
-      if (modal && !modal.classList.contains("hidden")) window.ocultarModalLugar();
+      if (lugarId) elegirLugar(null);
       else volver();
     });
   }
@@ -555,7 +558,17 @@
     if (escena.getAttribute("data-listo")) return;
     escena.setAttribute("data-listo", "1");
 
-    PAISES = PAISES.filter(function (p) { return GEO.paises[p.id]; });
+    // Contornos de todos los países + la ficha propia de los que la tienen
+    var fichas = {};
+    INFO.forEach(function (x) { fichas[x.id] = x; });
+    PAISES = GEO.paises.map(function (g) {
+      var x = fichas[g.id] || {};
+      return {
+        id: g.id, d: g.d, bb: g.bb, conFicha: !!fichas[g.id],
+        nombre: x.nombre || g.n, oficial: x.oficial || "", slug: x.slug || g.id,
+        destinos: x.destinos, activo: x.estado === "activo"
+      };
+    });
     PAISES.forEach(function (p) { porId[p.id] = p; });
 
     construir();
@@ -564,7 +577,7 @@
     activar("bo");
 
     window.enfocarBolivia = function () { enfocar("bo"); };
-    window.volverAlMundo = function () { volver(); window.ocultarModalLugar(); };
+    window.volverAlMundo = volver;
 
     if (puedeAnimar) {
       escena.classList.add("gm-pre"); // estado inicial oculto; se revela al entrar en pantalla
@@ -579,75 +592,8 @@
     }
   }
 
-  // ==========================================================================
-  // MODAL INTERACTIVO DEL SERVICIO SELECCIONADO (ficha del punto)
-  // ==========================================================================
-  window.abrirModalLugar = function (lugar) {
-    var modal = document.getElementById("modal-lugar-mapa");
-    if (!modal) return;
-
-    var imgEl = document.getElementById("modal-lugar-img");
-    var logoEl = document.getElementById("modal-lugar-logo");
-    var catEl = document.getElementById("modal-lugar-categoria");
-    var depEl = document.getElementById("modal-lugar-departamento");
-    var nomEl = document.getElementById("modal-lugar-nombre");
-    var descEl = document.getElementById("modal-lugar-descripcion");
-    var servEl = document.getElementById("modal-lugar-servicios");
-    var precioEl = document.getElementById("modal-lugar-precio");
-    var contactoEl = document.getElementById("modal-lugar-contacto");
-    var enlaceEl = document.getElementById("modal-lugar-enlace");
-
-    if (imgEl) imgEl.src = lugar.imagen || "https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=800&q=80";
-    if (logoEl) logoEl.src = lugar.logo || "img/logo-placeholder.svg";
-    if (catEl) catEl.textContent = lugar.categoria || "Alojamiento Turístico";
-    if (depEl) depEl.textContent = lugar.departamento || "Bolivia";
-    if (nomEl) nomEl.textContent = lugar.nombre || "Destino Turístico";
-    if (descEl) descEl.textContent = lugar.resumen || "";
-    if (precioEl) precioEl.textContent = lugar.precioReferencial || "Consultar tarifa";
-    if (contactoEl) {
-      contactoEl.textContent = lugar.contacto || "+591 70000000";
-      contactoEl.href = "tel:" + (lugar.contacto ? lugar.contacto.replace(/\s+/g, "") : "");
-    }
-    if (enlaceEl) enlaceEl.href = lugar.enlace || "hoteles.html";
-
-    // Servicios / Tags
-    if (servEl) {
-      servEl.innerHTML = "";
-      (lugar.servicios || []).forEach(function (srv) {
-        var tag = document.createElement("span");
-        tag.className = "inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/10 text-slate-200 border border-white/10";
-        tag.innerHTML =
-          '<svg class="w-3 h-3 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">' +
-          '<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>' +
-          "</svg> " + esc(srv);
-        servEl.appendChild(tag);
-      });
-    }
-
-    // Animación suave de apertura (fade + sutil escala)
-    modal.classList.remove("hidden");
-    var dialog = modal.querySelector(".modal-card-anim");
-
-    Motion.abrirModal(modal, dialog);
-  };
-
-  window.ocultarModalLugar = function () {
-    const modal = document.getElementById("modal-lugar-mapa");
-    if (!modal || modal.classList.contains("hidden")) return;
-    const dialog = modal.querySelector(".modal-card-anim");
-    Motion.cerrarModal(modal, dialog, () => { modal.classList.add("hidden"); });
-  };
-
-  // Cerrar modal al hacer clic en el fondo oscuro
-  var modalFondo = document.getElementById("modal-lugar-mapa");
-  if (modalFondo) {
-    modalFondo.addEventListener("click", function (e) {
-      if (e.target.id === "modal-lugar-mapa") window.ocultarModalLugar();
-    });
-  }
-
   // Arranque (si faltan datos o el contenedor, no hace nada)
-  if (escena && svg && GEO && PAISES) {
+  if (escena && svg && GEO) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);
     else iniciar();
   }

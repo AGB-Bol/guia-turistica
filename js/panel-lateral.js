@@ -1,14 +1,14 @@
 /**
- * Panel lateral desplegable (izquierda) - Guía Internacional de Turismo
- * Pestaña con flecha en el borde izquierdo que despliega 3 tarjetas:
- * Policía Turística, Red de Información Turística y Secretaría Municipal (GAMLP).
- * Cada tarjeta abre una ventana con más detalles y su código QR.
+ * Accesos fijos (izquierda) - Guía Internacional de Turismo
+ * Tres círculos con logo: Policía Turística, Red de Información Turística y
+ * Secretaría Municipal (GAMLP). Cada uno abre una ventana con detalles y QR.
+ * En celular se ubican abajo a la izquierda.
  *
  * Sustituye a js/mascota.js (que se conserva en el repo pero ya no se carga).
  * Incluir en cada página:  <script src="js/panel-lateral.js"></script>
  *
  * Para editar contenido, modifica solo el arreglo ENTIDADES.
- * Para agregar un QR nuevo: copia la imagen en img/panel/ y ponla en `qr`.
+ * `icono` es la imagen del círculo y `logo` la de la ventana.
  */
 (function () {
   'use strict';
@@ -20,6 +20,7 @@
       etiqueta: 'Policía Turística',
       resumen: 'Atención y orientación al visitante.',
       logo: 'img/panel/policia-escudo.webp',
+      icono: 'img/panel/policia-escudo.webp',
       fondoLogo: '#ffffff',
       titulo: 'Policía Turística',
       subtitulo: 'Seguridad y orientación para el visitante',
@@ -36,6 +37,7 @@
       etiqueta: 'Red de Información Turística',
       resumen: 'Información compartida entre el sector público y privado.',
       logo: 'img/panel/red-informacion-turistica.webp',
+      icono: 'img/panel/red-informacion-icono.webp',
       fondoLogo: '#ffffff',
       titulo: 'Red de Información Turística',
       subtitulo: 'Dirección de Turismo · La Paz',
@@ -51,6 +53,7 @@
       etiqueta: 'Secretaría Municipal de Turismo',
       resumen: 'Ciudad Cultural, Turismo de Altura y Economía Naranja.',
       logo: 'img/empresas/escudo-institucional-en-letra-dorada.webp',
+      icono: 'img/panel/gamlp-escudo.webp',
       fondoLogo: '#ffffff',
       titulo: 'Secretaría Municipal de Ciudad Cultural, Turismo de Altura y Economía Naranja',
       subtitulo: 'Gobierno Autónomo Municipal de La Paz · Dirección de Turismo',
@@ -67,26 +70,15 @@
 
   // ---- Estilos -------------------------------------------------------------
   var CSS = [
-    '#plg-panel{position:fixed;left:0;top:50%;transform:translate(calc(-100% + 2.1rem),-50%);z-index:900;display:flex;align-items:center;transition:transform .35s cubic-bezier(.22,1,.36,1);font-family:"Nunito",system-ui,sans-serif}',
-    '#plg-panel.plg-abierto{transform:translate(0,-50%)}',
-    '#plg-cuerpo{width:min(15.5rem,calc(100vw - 4.5rem));background:#fffcf2;border:2px solid #0f172a;border-left:0;border-radius:0 18px 18px 0;padding:.65rem;box-shadow:4px 4px 0 0 #0f172a;display:flex;flex-direction:column;gap:.55rem;max-height:calc(100vh - 6rem);overflow-y:auto}',
-    '#plg-cuerpo .plg-cab{font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#64748b;padding:.1rem .25rem 0}',
-    '.plg-tarjeta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:.6rem;background:#fff;border:2px solid #0f172a;border-radius:14px;padding:.5rem;transition:transform .15s,box-shadow .15s,background .15s}',
-    '.plg-tarjeta:hover,.plg-tarjeta:focus-visible{background:#fef3c7;transform:translateX(2px);box-shadow:3px 3px 0 0 #0f172a}',
-    '.plg-tarjeta:focus-visible{outline:3px solid #dc2626;outline-offset:2px}',
-    '.plg-tarjeta:active{transform:scale(.98)}',
-    '.plg-logo{flex:none;width:3.1rem;height:3.1rem;border-radius:10px;border:2px solid #0f172a;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:.2rem}',
-    '.plg-logo img{max-width:100%;max-height:100%;object-fit:contain}',
-    '.plg-txt{min-width:0}',
-    '.plg-txt b{display:block;font-size:.8rem;line-height:1.15;font-weight:800;color:#0f172a}',
-    '.plg-txt span{display:block;font-size:.68rem;line-height:1.25;color:#475569;margin-top:.15rem}',
-    '#plg-tirador{all:unset;box-sizing:border-box;cursor:pointer;flex:none;align-self:center;width:2.1rem;height:4.6rem;margin-left:-2px;background:#fcd34d;border:2px solid #0f172a;border-left:0;border-radius:0 12px 12px 0;box-shadow:3px 3px 0 0 #0f172a;display:flex;align-items:center;justify-content:center;transition:background .15s}',
-    '#plg-tirador:hover{background:#fbbf24}',
-    '#plg-tirador:focus-visible{outline:3px solid #dc2626;outline-offset:2px}',
-    '#plg-tirador svg{width:1.15rem;height:1.15rem;transition:transform .3s}',
-    '#plg-panel.plg-abierto #plg-tirador svg{transform:rotate(180deg)}',
-    '#plg-panel:not(.plg-abierto) #plg-tirador{animation:plg-pulso 2.6s ease-in-out 1.2s 3}',
-    '@keyframes plg-pulso{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}',
+    '#plg-panel{position:fixed;left:1.5rem;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:.75rem;font-family:"Nunito",system-ui,sans-serif}',
+    '.plg-circulo{all:unset;box-sizing:border-box;position:relative;cursor:pointer;width:4rem;height:4rem;border-radius:50%;background:#fff;border:2px solid #0f172a;box-shadow:3px 3px 0 0 #0f172a;display:flex;align-items:center;justify-content:center;transition:transform .15s}',
+    '.plg-circulo:hover{transform:scale(1.1)}',
+    '.plg-circulo:active{transform:scale(.95)}',
+    '.plg-circulo:focus-visible{outline:3px solid #dc2626;outline-offset:2px}',
+    '.plg-circulo img{width:70%;height:70%;object-fit:contain}',
+    '.plg-nombre{position:absolute;left:calc(100% + .6rem);white-space:nowrap;padding:.3rem .6rem;border-radius:8px;background:#0f172a;color:#fff;font-size:.7rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .15s}',
+    '.plg-circulo:hover .plg-nombre,.plg-circulo:focus-visible .plg-nombre{opacity:1}',
+    '@media (max-width:639px){#plg-panel{left:.75rem;top:auto;bottom:1.25rem;transform:none;flex-direction:row;gap:.5rem}.plg-circulo{width:3rem;height:3rem}.plg-nombre{display:none}}',
     /* modal */
     '#plg-overlay{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,6,23,.72);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .2s}',
     '#plg-overlay.plg-visible{opacity:1;pointer-events:auto}',
@@ -109,7 +101,7 @@
     '#plg-modal .plg-m-enlace{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:.4rem;margin-top:.4rem;padding:.55rem .9rem;border:2px solid #0f172a;border-radius:12px;background:#fcd34d;font-size:.8rem;font-weight:800}',
     '#plg-modal .plg-m-enlace:hover{background:#fbbf24}',
     '#plg-modal .plg-m-enlace:focus-visible{outline:3px solid #dc2626;outline-offset:2px}',
-    '@media (prefers-reduced-motion:reduce){#plg-panel,#plg-overlay,#plg-modal,#plg-tirador svg{transition:none}#plg-panel:not(.plg-abierto) #plg-tirador{animation:none}}'
+    '@media (prefers-reduced-motion:reduce){.plg-circulo,#plg-overlay,#plg-modal{transition:none}}'
   ].join('\n');
 
   function esc(s) {
@@ -124,7 +116,7 @@
   }
 
   // ---- Construcción --------------------------------------------------------
-  var panel, tirador, overlay, modal, ultimoFoco = null;
+  var panel, overlay, modal, ultimoFoco = null;
 
   function construir() {
     if (document.getElementById('plg-panel')) return;
@@ -136,25 +128,16 @@
     panel = document.createElement('aside');
     panel.id = 'plg-panel';
     panel.setAttribute('aria-label', 'Información y asistencia turística');
-    panel.innerHTML =
-      '<div id="plg-cuerpo" role="region" aria-label="Accesos rápidos">' +
-        '<div class="plg-cab">Asistencia al turista</div>' +
-        ENTIDADES.map(function (e) {
-          return '<button type="button" class="plg-tarjeta" data-id="' + esc(e.id) + '" aria-haspopup="dialog">' +
-            '<span class="plg-logo" style="background:' + esc(e.fondoLogo) + '"><img src="' + esc(e.logo) + '" alt="" loading="lazy"></span>' +
-            '<span class="plg-txt"><b>' + esc(e.etiqueta) + '</b><span>' + esc(e.resumen) + '</span></span>' +
-          '</button>';
-        }).join('') +
-      '</div>' +
-      '<button type="button" id="plg-tirador" aria-expanded="false" aria-controls="plg-cuerpo" aria-label="Mostrar asistencia al turista">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>' +
+    panel.innerHTML = ENTIDADES.map(function (e) {
+      return '<button type="button" class="plg-circulo" data-id="' + esc(e.id) + '" aria-haspopup="dialog" aria-label="' + esc(e.etiqueta) + '">' +
+        '<img src="' + esc(e.icono) + '" alt="">' +
+        '<span class="plg-nombre" aria-hidden="true">' + esc(e.etiqueta) + '</span>' +
       '</button>';
+    }).join('');
     document.body.appendChild(panel);
 
-    tirador = panel.querySelector('#plg-tirador');
-    tirador.addEventListener('click', function () { alternar(); });
     panel.addEventListener('click', function (ev) {
-      var t = ev.target.closest('.plg-tarjeta');
+      var t = ev.target.closest('.plg-circulo');
       if (t) abrirModal(t.getAttribute('data-id'));
     });
 
@@ -171,24 +154,8 @@
     });
 
     document.addEventListener('keydown', function (ev) {
-      if (ev.key !== 'Escape') return;
-      if (overlay.classList.contains('plg-visible')) cerrarModal();
-      else if (panel.classList.contains('plg-abierto')) alternar(false);
+      if (ev.key === 'Escape' && overlay.classList.contains('plg-visible')) cerrarModal();
     });
-
-    // Cierra el panel al hacer clic fuera de él
-    document.addEventListener('click', function (ev) {
-      if (!panel.classList.contains('plg-abierto')) return;
-      if (panel.contains(ev.target) || overlay.contains(ev.target)) return;
-      alternar(false);
-    });
-  }
-
-  function alternar(forzar) {
-    var abrir = typeof forzar === 'boolean' ? forzar : !panel.classList.contains('plg-abierto');
-    panel.classList.toggle('plg-abierto', abrir);
-    tirador.setAttribute('aria-expanded', abrir ? 'true' : 'false');
-    tirador.setAttribute('aria-label', abrir ? 'Ocultar asistencia al turista' : 'Mostrar asistencia al turista');
   }
 
   function abrirModal(id, desdeModal) {

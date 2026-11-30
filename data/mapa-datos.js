@@ -3,15 +3,17 @@
  * GUÍA INTERNACIONAL DE TURISMO - DATOS DEL MAPA INTERACTIVO
  * ============================================================================
  * Este archivo contiene:
- * 1. MAPA_PAISES: países del mapa. estado "activo" = tiene servicios en el mapa
+ * 1. MAPA_PAISES: países con ficha propia (los demás salen como "Próximamente").
+ *     estado "activo" = tiene servicios en el mapa
  *    (hoy solo Bolivia); "proximamente" = se muestra con la insignia
  *    "Próximamente". Para habilitar otro país basta con cambiar su estado a
  *    "activo" y agregar sus lugares en MARCADORES_TURISMO con pais: "<slug>".
  * 2. MAPA_BANDERAS: banderas dibujadas en SVG (viewBox 0 0 30 20).
  * 3. MARCADORES_TURISMO: servicios/alojamientos con coordenadas (lat, lng).
  *    Las coordenadas se proyectan sobre el mapa SVG (la posición es aproximada).
- *    "etiqueta" (opcional): lado del rótulo del punto: abajo | arriba | izq | der.
- * La geometría de los países está en data/mapa-geo.js.
+ *    "tipo": agrupa los filtros del panel (los filtros salen solos de los datos).
+ *    "departamento": si toca dos, separarlos con " / ".
+ * La geometría del mundo y de los departamentos está en data/mapa-geo.js.
  */
 
 window.MAPA_PAISES = [
@@ -21,10 +23,6 @@ window.MAPA_PAISES = [
     nombre: "Bolivia",
     oficial: "Estado Plurinacional de Bolivia",
     estado: "activo",
-    lab: {
-      dy: -9,
-      tam: 15
-    },
     destinos: [
       "Salar de Uyuni",
       "Copacabana y Lago Titicaca",
@@ -37,7 +35,6 @@ window.MAPA_PAISES = [
     nombre: "Perú",
     oficial: "República del Perú",
     estado: "proximamente",
-    lab: {},
     destinos: [
       "Machu Picchu",
       "Líneas de Nazca",
@@ -50,11 +47,6 @@ window.MAPA_PAISES = [
     nombre: "Brasil",
     oficial: "República Federativa del Brasil",
     estado: "proximamente",
-    lab: {
-      dx: 10,
-      dy: -10,
-      tam: 16
-    },
     destinos: [
       "Río de Janeiro",
       "Cataratas del Iguazú",
@@ -67,10 +59,6 @@ window.MAPA_PAISES = [
     nombre: "Chile",
     oficial: "República de Chile",
     estado: "proximamente",
-    lab: {
-      vertical: true,
-      tam: 10
-    },
     destinos: [
       "Desierto de Atacama",
       "Torres del Paine",
@@ -83,11 +71,6 @@ window.MAPA_PAISES = [
     nombre: "Argentina",
     oficial: "República Argentina",
     estado: "proximamente",
-    lab: {
-      dx: 6,
-      dy: -20,
-      tam: 14
-    },
     destinos: [
       "Buenos Aires",
       "Glaciar Perito Moreno",
@@ -100,9 +83,6 @@ window.MAPA_PAISES = [
     nombre: "Paraguay",
     oficial: "República del Paraguay",
     estado: "proximamente",
-    lab: {
-      tam: 9
-    },
     destinos: [
       "Ruinas Jesuíticas",
       "Asunción histórica",
@@ -115,11 +95,6 @@ window.MAPA_PAISES = [
     nombre: "Uruguay",
     oficial: "República Oriental del Uruguay",
     estado: "proximamente",
-    lab: {
-      dx: 36,
-      dy: 14,
-      tam: 10
-    },
     destinos: [
       "Colonia del Sacramento",
       "Punta del Este",
@@ -132,7 +107,6 @@ window.MAPA_PAISES = [
     nombre: "Colombia",
     oficial: "República de Colombia",
     estado: "proximamente",
-    lab: {},
     destinos: [
       "Cartagena de Indias",
       "Valle de Cocora",
@@ -145,11 +119,6 @@ window.MAPA_PAISES = [
     nombre: "Ecuador",
     oficial: "República del Ecuador",
     estado: "proximamente",
-    lab: {
-      dx: -36,
-      dy: -2,
-      tam: 10
-    },
     destinos: [
       "Islas Galápagos",
       "Quito histórico",
@@ -162,11 +131,6 @@ window.MAPA_PAISES = [
     nombre: "México",
     oficial: "Estados Unidos Mexicanos",
     estado: "proximamente",
-    lab: {
-      dx: 46,
-      dy: 34,
-      tam: 15
-    },
     destinos: [
       "Chichén Itzá",
       "Cancún y Riviera Maya",
@@ -179,10 +143,6 @@ window.MAPA_PAISES = [
     nombre: "Cuba",
     oficial: "República de Cuba",
     estado: "proximamente",
-    lab: {
-      dy: -13,
-      tam: 10
-    },
     destinos: [
       "La Habana Vieja",
       "Valle de Viñales",
@@ -195,11 +155,6 @@ window.MAPA_PAISES = [
     nombre: "Costa Rica",
     oficial: "República de Costa Rica",
     estado: "proximamente",
-    lab: {
-      dx: -38,
-      dy: 12,
-      tam: 10
-    },
     destinos: [
       "Volcán Arenal",
       "Monteverde",
@@ -226,7 +181,7 @@ window.MAPA_BANDERAS = {
 window.MARCADORES_TURISMO = [
   {
     id: "hotel-palacio-sal",
-    etiqueta: "izq",
+    tipo: "Hoteles",
     pais: "bolivia",
     departamento: "Potosí",
     nombre: "Hotel Palacio de Sal",
@@ -245,7 +200,7 @@ window.MARCADORES_TURISMO = [
   },
   {
     id: "ecolodge-copacabana",
-    etiqueta: "izq",
+    tipo: "Ecoturismo",
     pais: "bolivia",
     departamento: "La Paz",
     nombre: "Ecolodge Isla del Sol",
@@ -264,7 +219,7 @@ window.MARCADORES_TURISMO = [
   },
   {
     id: "chalalan-albergue",
-    etiqueta: "der",
+    tipo: "Ecoturismo",
     pais: "bolivia",
     departamento: "Beni / La Paz",
     nombre: "Chalalán Albergue Ecológico",
@@ -283,7 +238,7 @@ window.MARCADORES_TURISMO = [
   },
   {
     id: "chiquitania-resort",
-    etiqueta: "abajo",
+    tipo: "Hoteles",
     pais: "bolivia",
     departamento: "Santa Cruz",
     nombre: "Hotel Misiones Colonial",
@@ -302,7 +257,7 @@ window.MARCADORES_TURISMO = [
   },
   {
     id: "parador-santa-maria",
-    etiqueta: "der",
+    tipo: "Hoteles",
     pais: "bolivia",
     departamento: "Chuquisaca",
     nombre: "Parador Santa María La Real",
@@ -321,7 +276,7 @@ window.MARCADORES_TURISMO = [
   },
   {
     id: "torotoro-eco-cabañas",
-    etiqueta: "der",
+    tipo: "Aventura",
     pais: "bolivia",
     departamento: "Potosí / Cochabamba",
     nombre: "Cabañas Cañón de Torotoro",

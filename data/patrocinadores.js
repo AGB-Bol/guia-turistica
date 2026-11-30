@@ -4,7 +4,8 @@
  * ============================================================================
  * EMPRESAS: logos del carrusel (3 filas). Para agregar uno: copia el logo en img/empresas/
  *           y añade una línea { archivo: 'mi-logo.webp', nombre: 'Mi Empresa' }.
- * ALIADOS:  tarjetas fijas con descripción, se deslizan de 9 en 9.
+ * ALIADOS:  lista vertical; al hacer clic se abre un modal con la descripción.
+ *           El contacto se toma de data/instituciones.js cuando el logo coincide.
  */
 
 window.LOGOS_EMPRESAS = [

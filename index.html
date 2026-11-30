@@ -18,6 +18,7 @@
 
   <style>
     body { font-family: 'Nunito', sans-serif; }
+    body:has(dialog[open]) { overflow: hidden; }
     
     .dropdown:hover .dropdown-menu,
     .dropdown:focus-within .dropdown-menu {
@@ -146,14 +147,6 @@
           </button>
         </div>
       </form>
-
-      <!-- Píldoras de búsqueda rápida -->
-      <div id="hero-pills" class="flex flex-wrap items-center justify-center gap-2 mt-5 text-xs text-slate-300">
-        <span class="font-medium text-slate-400">Prueba con:</span>
-        <button type="button" onclick="prepararBusqueda('Uyuni', 'agencias')" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold border-2 border-slate-900 -rotate-2 hover:rotate-0 active:scale-[0.97] transition duration-150 cursor-pointer">Salar de Uyuni</button>
-        <button type="button" onclick="prepararBusqueda('Copacabana', 'hoteles')" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white font-bold border-2 border-slate-900 rotate-1 hover:rotate-0 active:scale-[0.97] transition duration-150 cursor-pointer">Lago Titicaca</button>
-        <button type="button" onclick="prepararBusqueda('Internacional', 'operadores')" class="px-3.5 py-2 rounded-lg bg-red-500 hover:bg-red-400 text-white font-bold border-2 border-slate-900 -rotate-1 hover:rotate-0 active:scale-[0.97] transition duration-150 cursor-pointer">Conexiones internacionales</button>
-      </div>
 
       <!-- Acceso para empresas -->
       <p class="mt-6 text-xs sm:text-sm text-white">
@@ -450,33 +443,22 @@
 
 
   <!-- ========================================================= -->
-  <!-- 5. SECCIÓN ALIADOS (tarjetas fijas, slider de 9 en 9)     -->
+  <!-- 5. ALIADOS ESTRATÉGICOS (lista vertical con modal)        -->
   <!-- ========================================================= -->
   <!-- Los aliados salen de data/patrocinadores.js (ALIADOS) y se pintan con js/empresas-aliados.js -->
-  <section id="aliados" class="max-w-6xl mx-auto px-4 py-16 sm:py-24 scroll-mt-20">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-      <div class="max-w-2xl">
-        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-          Nuestros <span class="inline-block bg-red-200 px-2.5 rotate-1 rounded-lg">aliados</span>
-        </h2>
-        <p class="text-sm sm:text-base text-slate-600 mt-3">
-          Instituciones, cámaras, gremios y universidades que respaldan a la Guía Internacional de Turismo.
-        </p>
-      </div>
-      <div class="flex items-center gap-3 shrink-0">
-        <span id="aliados-pagina" class="text-xs font-bold text-slate-500 tabular-nums" aria-live="polite"></span>
-        <button type="button" id="aliados-prev" class="w-10 h-10 rounded-xl bg-white hover:bg-amber-100 border-2 border-slate-900 flex items-center justify-center active:scale-[0.97] transition duration-150 cursor-pointer" aria-label="Aliados anteriores">
-          <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <button type="button" id="aliados-next" class="w-10 h-10 rounded-xl bg-white hover:bg-amber-100 border-2 border-slate-900 flex items-center justify-center active:scale-[0.97] transition duration-150 cursor-pointer" aria-label="Aliados siguientes">
-          <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
+  <section id="aliados" class="max-w-5xl mx-auto px-4 py-16 sm:py-24 scroll-mt-20">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+        Aliados <span class="inline-block bg-red-200 px-2.5 rotate-1 rounded-lg">estratégicos</span>
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-3">
+        Instituciones, cámaras, gremios y universidades que respaldan a la Guía Internacional de Turismo.
+      </p>
     </div>
 
-    <div id="aliados-track" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar -mx-2 px-2 pb-4">
-      <!-- Páginas de 9 aliados mediante js/empresas-aliados.js -->
-    </div>
+    <ul id="aliados-lista" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Tarjetas de aliados mediante js/empresas-aliados.js -->
+    </ul>
   </section>
 
 
@@ -498,18 +480,11 @@
           Mapa Turístico
         </h2>
       </div>
-      <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
-        <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-        Haz clic en un país · Bolivia ya disponible
-      </span>
     </div>
 
     <!-- Contenedor del Mapa Amplio -->
     <div class="relative z-10 w-full max-w-7xl mx-auto rounded-3xl bg-[#090D17] border border-white/10 shadow-2xl overflow-hidden my-auto">
       <div id="mapa-escena" class="gm-escena">
-
-        <!-- Lista de países -->
-        <nav id="mapa-lista" class="gm-lista" aria-label="Países del mapa"></nav>
 
         <!-- Lienzo: mapa SVG + puntos de servicios -->
         <div id="mapa-lienzo" class="gm-lienzo">
@@ -520,7 +495,7 @@
             <span>Volver al mapa</span>
           </button>
 
-          <svg id="mapa-svg" class="gm-svg" role="group" aria-label="Mapa interactivo de América. Bolivia tiene servicios turísticos; los demás países estarán disponibles próximamente."></svg>
+          <svg id="mapa-svg" class="gm-svg" role="group" aria-label="Mapa interactivo del mundo. Bolivia tiene servicios turísticos; los demás países estarán disponibles próximamente."></svg>
 
           <div id="mapa-puntos" class="gm-puntos"></div>
 
@@ -550,68 +525,6 @@
     </div>
 
   </section>
-
-
-  <!-- ========================================================= -->
-  <!-- MODAL INTERACTIVO DE MARCADOR (MAPA)                      -->
-  <!-- ========================================================= -->
-  <div id="modal-lugar-mapa" class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden select-none">
-    <div class="modal-card-anim relative w-full max-w-lg bg-slate-900 border-2 border-amber-400 rounded-2xl shadow-2xl overflow-hidden text-white">
-      
-      <div class="relative h-48 sm:h-56 w-full overflow-hidden bg-slate-800">
-        <img id="modal-lugar-img" src="" alt="Portada" class="w-full h-full object-cover">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917] via-[#1C1917]/40 to-transparent"></div>
-        
-        <button type="button" onclick="ocultarModalLugar()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black/90 text-white border border-white/20 flex items-center justify-center active:scale-[0.97] transition duration-150 cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-
-        <div class="absolute bottom-4 left-5 flex items-center gap-2 flex-wrap">
-          <span id="modal-lugar-categoria" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-600/90 text-white backdrop-blur-sm shadow-md"></span>
-          <span id="modal-lugar-departamento" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 text-white backdrop-blur-sm border border-white/20"></span>
-        </div>
-      </div>
-
-      <div class="p-5 sm:p-6 space-y-4">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <h3 id="modal-lugar-nombre" class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug"></h3>
-            <div class="flex items-center gap-1 text-amber-400 text-sm mt-1">
-              <span>★★★★★</span>
-              <span class="text-xs text-slate-400 font-mono ml-1.5">Recomendado</span>
-            </div>
-          </div>
-          <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 p-1 flex items-center justify-center flex-shrink-0">
-            <img id="modal-lugar-logo" src="img/logo-placeholder.svg" alt="Logo" class="w-full h-full object-contain">
-          </div>
-        </div>
-
-        <p id="modal-lugar-descripcion" class="text-sm text-slate-300 font-light leading-relaxed"></p>
-
-        <div>
-          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">Comodidades y Servicios:</span>
-          <div id="modal-lugar-servicios" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="text-xs text-slate-400 uppercase font-mono block">Tarifa Referencial</span>
-            <span id="modal-lugar-precio" class="text-base font-bold text-amber-400"></span>
-          </div>
-          <div class="flex items-center gap-2">
-            <a id="modal-lugar-contacto" href="#" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 flex items-center gap-1.5 active:scale-[0.97] transition duration-150">
-              <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"/></svg>
-              Contactar
-            </a>
-            <a id="modal-lugar-enlace" href="hoteles.html" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-600 to-amber-600 hover:brightness-110 text-white shadow-lg shadow-red-600/30 flex items-center gap-1 active:scale-[0.97] transition duration-150">
-              <span>Ver Ficha</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
 
   <!-- ========================================================= -->
@@ -651,13 +564,13 @@
 
 
   <!-- ========================================================= -->
-  <!-- 9. ALIADOS ESTRATÉGICOS (fundadores)                      -->
+  <!-- 9. SOCIOS FUNDADORES                                      -->
   <!-- ========================================================= -->
   <!-- PENDIENTE: confirmar el nombre completo de cada fundador (o reemplazar por su logo) -->
   <section id="fundadores" class="max-w-6xl mx-auto px-4 py-16 sm:py-24 scroll-mt-20">
     <div class="text-center max-w-2xl mx-auto mb-10">
       <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-        Aliados <span class="inline-block bg-emerald-300 px-2.5 -rotate-1 rounded-lg">estratégicos</span>
+        Socios <span class="inline-block bg-emerald-300 px-2.5 -rotate-1 rounded-lg">fundadores</span>
       </h2>
       <p class="text-sm sm:text-base text-slate-600 mt-3">Quiénes impulsan la guía.</p>
     </div>
@@ -778,6 +691,7 @@
   <script src="js/panel-lateral.js"></script>
   <script src="js/footer.js"></script>
   <script src="data/patrocinadores.js"></script>
+  <script src="data/instituciones.js"></script>
   <script src="js/empresas-aliados.js"></script>
 
 
