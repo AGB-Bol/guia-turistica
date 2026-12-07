@@ -1,10 +1,11 @@
 /**
  * Tema visual - Guía Internacional de Turismo
- * Colores de la bandera de Bolivia (rojo, amarillo, verde) y tipografía con carácter.
+ * Paleta azul (acero, cielo y turquesa) a juego con los iconos de rubros, y tipografía con carácter.
  * Incluir justo después del script de Tailwind CDN:
  *   <script src="js/tema.js"></script>
- * Sobrescribe las escalas "red", "amber" y "emerald" de Tailwind: todas las
- * clases red-*, amber-* y emerald-* del proyecto usan esta paleta.
+ * Sobrescribe las escalas "red", "amber" y "emerald" de Tailwind (se conservan los
+ * nombres para no tocar cada página): todas las clases red-*, amber-* y emerald-*
+ * del proyecto usan esta paleta. La franja de la bandera del header usa hex fijos.
  */
 (function () {
   if (typeof tailwind === "undefined") return;
@@ -13,20 +14,20 @@
     theme: {
       extend: {
         colors: {
-          // Rojo
+          // Azul acero (color principal, el de los iconos de rubros). Ocupa la escala "red".
           red: {
-            50: "#FFF0EE", 100: "#FFDAD5", 200: "#FFB5AB", 300: "#FF8777", 400: "#F45B48",
-            500: "#E8402C", 600: "#D52B1E", 700: "#B71F14", 800: "#921A12", 900: "#70170F", 950: "#3F0B07"
+            50: "#EEF5F9", 100: "#D6E6F0", 200: "#B0CEE1", 300: "#84B0CC", 400: "#5A8DB0",
+            500: "#3F7499", 600: "#2E5C7C", 700: "#254B66", 800: "#1D3B51", 900: "#162D3E", 950: "#0B1822"
           },
-          // Amarillo
+          // Azul cielo (acento claro). Ocupa la escala "amber".
           amber: {
-            50: "#FFFBEB", 100: "#FFF3C4", 200: "#FFE58A", 300: "#FFD54D", 400: "#FFC21A",
-            500: "#F5A800", 600: "#D98A00", 700: "#B36A00", 800: "#8F5200", 900: "#6B3E00", 950: "#3D2200"
+            50: "#F0F8FC", 100: "#DCEEF8", 200: "#BDE0F2", 300: "#96CEEA", 400: "#6FBBE0",
+            500: "#4AA3CF", 600: "#2F86B3", 700: "#246A8F", 800: "#1C5373", 900: "#153F57", 950: "#0A2230"
           },
-          // Verde
+          // Turquesa petróleo (acento de apoyo). Ocupa la escala "emerald".
           emerald: {
-            50: "#ECFDF3", 100: "#D1FADF", 200: "#A6F4C5", 300: "#6CE9A6", 400: "#32D583",
-            500: "#14A44D", 600: "#0B8A3E", 700: "#086F33", 800: "#07582B", 900: "#064824", 950: "#022B15"
+            50: "#EDF8F8", 100: "#D3EFEF", 200: "#A8DFDF", 300: "#74CBCB", 400: "#3FB1B3",
+            500: "#1F9AA0", 600: "#1A7F89", 700: "#166772", 800: "#12515B", 900: "#0E3E46", 950: "#072328"
           }
         },
         fontFamily: {
