@@ -74,6 +74,7 @@ window.DATOS_HOTELES = [
     direccion: "Calacoto, Calle 13 N.º 7811, esquina Inofuentes, La Paz, Bolivia",
     facebook: "https://www.facebook.com/share/1MbhEqd8Z9/?mibextid=wwXIfr",
     instagram: "https://www.instagram.com/hotelbrisas.sur?stkn=MW1kODVpeXRlbHJjOA==",
+    web: "https://hotel-las-brisas.com",
     logo: "img/empresas/hotel-las-brisas-sur.webp"
   },
   {
@@ -90,11 +91,14 @@ window.DATOS_HOTELES = [
     contacto: "+591 63194156",
     email: "larialvarez066@gmail.com",
     direccion: "Sajama Parque Nacional",
+    web: "https://hostalsajama.com",
+    facebook: "https://www.facebook.com/hostalsajama",
+    instagram: "https://www.instagram.com/hostalsajama",
     logo: "img/logo-cuadrado.svg"
   },
   {
     id: "ht-06",
-    nombre: "Complejo hotelero yotau SA",
+    nombre: "COMPLEJO HOTELERO YOTAU SRZ",
     representado: "Marco Antonio Villaroel Mancilla",
     cargo: "Presidente",
     categoria: "Hotel",
@@ -125,6 +129,7 @@ window.DATOS_HOTELES = [
     facebook: "https://www.facebook.com/hoteldelvalleazapaarica/?locale=es_LA",
     instagram: "https://www.instagram.com/hoteldelvalleazapa?stkn=bTV3d2V2aW1odmoz",
     tiktok: "https://www.tiktok.com/@hoteldelvalleazapa_?_r=1&_t=ZS-9AKwaFy0xoi",
+    web: "https://www.hoteldelvalleazapa.cl",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -141,6 +146,7 @@ window.DATOS_HOTELES = [
     contacto: "+59175011003",
     email: "gerencia@hotelbyarmoniascz.com",
     direccion: "Calle Armonia 96",
+    web: "https://www.hotelbyarmoniascz.com",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -159,4 +165,19 @@ window.DATOS_HOTELES = [
     direccion: "JOSÉ EDUARDO PÉREZ (UYUNI)",
     logo: "img/logo-cuadrado.svg"
   },
+  {
+    id: "ht-10",
+    nombre: "HOTEL HUALIMEI",
+    categoria: "Hotel",
+    tipo: "hotel",
+    pais: "Bolivia",
+    departamento: "lapaz",
+    ciudad: "La Paz",
+    descripcion: "Hotel ubicado en la zona sur de La Paz, que ofrece servicios de hospedaje en instalaciones modernas y confortables. Cuenta con habitaciones, restaurante, opciones gastronómicas de inspiración asiática y servicios orientados tanto a viajeros de turismo como a visitantes de negocios.",
+    contacto: "591 50850253",
+    email: "informaciones@hotelhualimei.com.bo",
+    web: "https://www.hotelhualimei.com.bo/",
+    direccion: "Calle 21 de Calacoto N.º 8322, San Miguel, La Paz, Bolivia",
+    logo: "img/logo-cuadrado.svg"
+  }
 ];

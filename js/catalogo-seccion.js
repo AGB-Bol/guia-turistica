@@ -21,6 +21,7 @@
     itemsPorPagina: 9,
     config: {},
     modalActivo: false,
+    itemModal: null,
 
     init: function (opciones) {
       this.config = Object.assign({
@@ -40,7 +41,11 @@
       this.itemsPorPagina = this.config.itemsPorPagina || 9;
       this.paginaActual = 1;
 
+      this.tituloSeccion = this.config.tituloSeccion ||
+        ((document.querySelector('main') && document.querySelector('h1') ? document.querySelector('h1').textContent : document.title) || 'Directorio').trim();
+
       this.crearEstructuraModal();
+      this.crearBotonSeccionPdf();
       this.enlazarEventosFiltro();
       this.aplicarFiltros();
     },
@@ -399,6 +404,10 @@
         '',
         '    <!-- Botones de Acción Directa -->',
         '    <div class="pt-4 border-t-2 border-slate-900 flex flex-col sm:flex-row gap-2.5">',
+        '      <button type="button" id="modal-btn-pdf" onclick="CatalogoSeccion.descargarFichaPdf()" class="py-2.5 px-4 bg-amber-300 hover:bg-amber-200 text-slate-900 font-extrabold text-sm rounded-xl border-2 border-slate-900 inline-flex items-center justify-center gap-2 active:scale-[0.97] transition duration-150 cursor-pointer">',
+        '        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M5 20h14a2 2 0 002-2V8l-5-5H7a2 2 0 00-2 2v13a2 2 0 002 2z"/></svg>',
+        '        <span>Descargar PDF</span>',
+        '      </button>',
         '      <a id="modal-btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl border-2 border-slate-900 inline-flex items-center justify-center gap-2 active:scale-[0.97] transition duration-150">',
         '        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>',
         '        <span>Contactar por WhatsApp</span>',
@@ -431,6 +440,7 @@
     abrirModal: function (id) {
       var item = this.datos.find(function (x) { return x.id === id; });
       if (!item) return;
+      this.itemModal = item;
 
       var overlay = document.getElementById('modal-catalogo-overlay');
       var card = document.getElementById('modal-catalogo-card');
@@ -485,6 +495,32 @@
 
       this.modalActivo = true;
       document.body.style.overflow = 'hidden';
+    },
+
+    descargarFichaPdf: function () {
+      if (this.itemModal && window.PdfGuia) window.PdfGuia.registro(this.itemModal, this.tituloSeccion);
+    },
+
+    descargarSeccionPdf: function () {
+      if (window.PdfGuia) window.PdfGuia.seccion(this.datos, this.tituloSeccion);
+    },
+
+    // Botón "Descargar sección (PDF)" junto al contador de registros
+    crearBotonSeccionPdf: function () {
+      var badge = document.getElementById(this.config.contadorId);
+      if (!badge || document.getElementById('btn-pdf-seccion')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'flex flex-col sm:flex-row items-start sm:items-center gap-2.5 shrink-0';
+      badge.parentNode.insertBefore(wrap, badge);
+      wrap.appendChild(badge);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'btn-pdf-seccion';
+      btn.className = 'text-sm font-extrabold text-slate-900 bg-amber-300 hover:bg-amber-200 px-3.5 py-2 rounded-xl border-2 border-slate-900 shadow-[4px_4px_0_0_#0f172a] inline-flex items-center gap-2 active:scale-[0.97] transition duration-150 cursor-pointer';
+      btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M5 20h14a2 2 0 002-2V8l-5-5H7a2 2 0 00-2 2v13a2 2 0 002 2z"/></svg><span>Descargar sección (PDF)</span>';
+      btn.setAttribute('aria-label', 'Descargar en PDF la información general y contactos de toda la sección');
+      btn.addEventListener('click', function () { CatalogoSeccion.descargarSeccionPdf(); });
+      wrap.appendChild(btn);
     },
 
     cerrarModal: function () {

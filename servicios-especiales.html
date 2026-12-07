@@ -28,7 +28,7 @@
         <a href="index.html#rubros" class="text-sm font-extrabold text-slate-900 underline underline-offset-4 decoration-2 hover:no-underline transition-colors">← Todas las categorías</a>
         <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 mt-2 leading-tight">Otros Servicios (Productos Locales)</h1>
         <p class="text-sm sm:text-base font-medium text-slate-800 mt-2 max-w-xl">
-          Proveedores complementarios de la cadena de valor turística: enoturismo de altura, cafés de origen, textiles ancestrales, equipo outdoor y fotografía en Bolivia.
+          Proveedores complementarios de la cadena de valor turística: textiles ancestrales, equipo outdoor y fotografía en Bolivia.
         </p>
       </div>
       <div id="total-registros-badge" class="text-sm font-bold text-slate-900 bg-white px-3.5 py-2 rounded-xl border-2 border-slate-900 shadow-[4px_4px_0_0_#0f172a] shrink-0">
@@ -54,8 +54,6 @@
 
       <select id="filtro-tipo" aria-label="Filtrar por tipo" class="text-sm font-bold px-3.5 py-2.5 bg-white border-2 border-slate-900 rounded-xl outline-none text-slate-800 hover:bg-amber-100 focus:bg-amber-100 transition-colors">
         <option value="">Todos los sectores y rubros</option>
-        <option value="enoturismo">Enoturismo, Vinos y Destilerías</option>
-        <option value="gastronomia">Cafés de Especialidad y Cacao</option>
         <option value="artesania">Textiles, Joyería y Artesanías</option>
         <option value="aventura">Alquiler Outdoor y Guías de Montaña</option>
         <option value="fotografia">Fotografía Turística y Drones</option>
@@ -98,6 +96,7 @@
 
   <!-- DATOS MOCK Y CONTROLADOR DINÁMICO -->
   <script src="data/servicios.js"></script>
+  <script src="js/pdf-descarga.js"></script>
   <script src="js/catalogo-seccion.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
