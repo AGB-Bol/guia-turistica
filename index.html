@@ -104,11 +104,11 @@
 
       <!-- Subtítulo con enfoque global -->
       <p class="text-sm sm:text-lg text-slate-100 mt-4 max-w-xl mx-auto leading-relaxed">
-        Todo el turismo de Bolivia en un solo lugar: agencias, operadores, hoteles y mucho más. ¡Encuéntralos o súmate!
+        Explora el mundo del turismo en un solo lugar. Encuentra agencias, operadores, hoteles, destinos y experiencias, o únete a nuestra guía internacional.
       </p>
 
       <!-- Buscador Destacado estilo Card Flotante -->
-      <form class="mt-8 sm:mt-10 max-w-2xl mx-auto bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0_0_#FFC21A] grid grid-cols-1 sm:grid-cols-12 gap-2 text-left text-slate-800" onsubmit="event.preventDefault(); buscar();">
+      <form class="mt-8 sm:mt-10 max-w-2xl mx-auto bg-white p-2.5 sm:p-3 rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0_0_#6FBBE0] grid grid-cols-1 sm:grid-cols-12 gap-2 text-left text-slate-800" onsubmit="event.preventDefault(); buscar();">
         <div class="sm:col-span-5 relative">
           <label for="input-destino" class="sr-only">Destino o ciudad</label>
           <div class="relative flex items-center">
@@ -176,10 +176,10 @@
   <section id="rubros" class="max-w-6xl mx-auto px-4 py-16 sm:py-24 scroll-mt-20">
     <div class="text-center max-w-2xl mx-auto mb-12">
       <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-        Todo el turismo <span class="inline-block bg-amber-300 px-2.5 -rotate-1 rounded-lg">boliviano</span>, en un solo lugar
+        Conectando el turismo del <span class="inline-block bg-amber-300 px-2.5 -rotate-1 rounded-lg">mundo</span> en un solo lugar
       </h2>
       <p class="text-sm sm:text-base text-slate-600 mt-3">
-        Encuentra, o deja que te encuentren, entre operadores, agencias, hoteles y muchos servicios más.
+        Encuentra servicios turísticos en todo el mundo o posiciona tu empresa para llegar a nuevos viajeros y mercados.
       </p>
     </div>
 
@@ -188,13 +188,11 @@
       <!-- Rubro 1: Operadores -->
       <a href="operadores.html" class="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-[4px_4px_0_0_#0f172a] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#0f172a] transition group flex flex-col justify-between">
         <div>
-          <div class="w-14 h-14 rounded-xl border-2 border-slate-900 bg-red-500 text-white flex items-center justify-center mb-4 group-hover:-rotate-6 group-hover:scale-110 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-red-700 transition-colors">Operadores</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Operadores receptivos que organizan tours y expediciones por todo el país.</p>
+          <span class="icono-rubro relative inline-block w-16 h-16 mb-3" data-gesto="giro"><span class="icono-rubro-anillo absolute inset-0 rounded-full border-2 border-[#2e5c7c] opacity-0 pointer-events-none" aria-hidden="true"></span><img src="img/iconos/operadores.svg" alt="" width="64" height="64" class="relative w-16 h-16"></span>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#2e5c7c] transition-colors">Operadores</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Operadores turísticos receptivos especializados en diseñar y organizar experiencias en distintos destinos.</p>
         </div>
-        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-red-700">
+        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-[#2e5c7c]">
           <span>Ver operadores</span>
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </div>
@@ -203,13 +201,11 @@
       <!-- Rubro 2: Agencias de Viaje -->
       <a href="agencias.html" class="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-[4px_4px_0_0_#0f172a] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#0f172a] transition group flex flex-col justify-between">
         <div>
-          <div class="w-14 h-14 rounded-xl border-2 border-slate-900 bg-amber-400 text-slate-900 flex items-center justify-center mb-4 group-hover:-rotate-6 group-hover:scale-110 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-red-700 transition-colors">Agencias de Viaje</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Agencias que arman paquetes y viajes, dentro y fuera de Bolivia.</p>
+          <span class="icono-rubro relative inline-block w-16 h-16 mb-3" data-gesto="vaiven"><span class="icono-rubro-anillo absolute inset-0 rounded-full border-2 border-[#2e5c7c] opacity-0 pointer-events-none" aria-hidden="true"></span><img src="img/iconos/agencias.svg" alt="" width="64" height="64" class="relative w-16 h-16"></span>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#2e5c7c] transition-colors">Agencias de Viaje</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Agencias de viaje que transforman tus planes en experiencias reales, en diferentes destinos.</p>
         </div>
-        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-red-700">
+        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-[#2e5c7c]">
           <span>Ver agencias</span>
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </div>
@@ -218,13 +214,11 @@
       <!-- Rubro 3: Hoteles -->
       <a href="hoteles.html" class="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-[4px_4px_0_0_#0f172a] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#0f172a] transition group flex flex-col justify-between">
         <div>
-          <div class="w-14 h-14 rounded-xl border-2 border-slate-900 bg-emerald-500 text-white flex items-center justify-center mb-4 group-hover:-rotate-6 group-hover:scale-110 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-red-700 transition-colors">Hoteles</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Desde hoteles boutique hasta albergues comunitarios y ecolodges.</p>
+          <span class="icono-rubro relative inline-block w-16 h-16 mb-3" data-gesto="salto"><span class="icono-rubro-anillo absolute inset-0 rounded-full border-2 border-[#2e5c7c] opacity-0 pointer-events-none" aria-hidden="true"></span><img src="img/iconos/hoteles.svg" alt="" width="64" height="64" class="relative w-16 h-16"></span>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#2e5c7c] transition-colors">Hoteles</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Explora una amplia variedad de alojamientos alrededor del mundo, desde hoteles boutique, hasta ecolodges y experiencias de hospedaje comunitario.</p>
         </div>
-        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-red-700">
+        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-[#2e5c7c]">
           <span>Ver hoteles</span>
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </div>
@@ -233,13 +227,11 @@
       <!-- Rubro 4: Transporte -->
       <a href="transporte.html" class="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-[4px_4px_0_0_#0f172a] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#0f172a] transition group flex flex-col justify-between">
         <div>
-          <div class="w-14 h-14 rounded-xl border-2 border-slate-900 bg-red-500 text-white flex items-center justify-center mb-4 group-hover:-rotate-6 group-hover:scale-110 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-red-700 transition-colors">Transporte</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Transporte turístico terrestre, traslados privados y conexiones aéreas.</p>
+          <span class="icono-rubro relative inline-block w-16 h-16 mb-3" data-gesto="deslizar"><span class="icono-rubro-anillo absolute inset-0 rounded-full border-2 border-[#2e5c7c] opacity-0 pointer-events-none" aria-hidden="true"></span><img src="img/iconos/transporte.svg" alt="" width="64" height="64" class="relative w-16 h-16"></span>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#2e5c7c] transition-colors">Transporte</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Soluciones de transporte para cada viaje: traslados privados, transporte terrestre turístico y conexiones aéreas nacionales e internacionales.</p>
         </div>
-        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-red-700">
+        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-[#2e5c7c]">
           <span>Ver transportes</span>
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </div>
@@ -248,13 +240,11 @@
       <!-- Rubro 5: Embajadas y Consulados -->
       <a href="embajadas.html" class="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-[4px_4px_0_0_#0f172a] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#0f172a] transition group flex flex-col justify-between">
         <div>
-          <div class="w-14 h-14 rounded-xl border-2 border-slate-900 bg-amber-400 text-slate-900 flex items-center justify-center mb-4 group-hover:-rotate-6 group-hover:scale-110 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-red-700 transition-colors">Embajadas y Consulados</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Embajadas y consulados para asistir al viajero que llega o sale del país.</p>
+          <span class="icono-rubro relative inline-block w-16 h-16 mb-3" data-gesto="ondear"><span class="icono-rubro-anillo absolute inset-0 rounded-full border-2 border-[#2e5c7c] opacity-0 pointer-events-none" aria-hidden="true"></span><img src="img/iconos/embajadas.svg" alt="" width="64" height="64" class="relative w-16 h-16"></span>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#2e5c7c] transition-colors">Embajadas y Consulados</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Información de embajadas y consulados para recibir orientación y asistencia durante tus viajes.</p>
         </div>
-        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-red-700">
+        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-[#2e5c7c]">
           <span>Ver embajadas</span>
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </div>
@@ -263,13 +253,11 @@
       <!-- Rubro 6: Instituciones y Municipios -->
       <a href="instituciones.html" class="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-[4px_4px_0_0_#0f172a] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#0f172a] transition group flex flex-col justify-between">
         <div>
-          <div class="w-14 h-14 rounded-xl border-2 border-slate-900 bg-emerald-500 text-white flex items-center justify-center mb-4 group-hover:-rotate-6 group-hover:scale-110 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-red-700 transition-colors">Instituciones y Municipios</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Municipios, direcciones de turismo y cámaras que cuidan cada destino.</p>
+          <span class="icono-rubro relative inline-block w-16 h-16 mb-3" data-gesto="rebote"><span class="icono-rubro-anillo absolute inset-0 rounded-full border-2 border-[#2e5c7c] opacity-0 pointer-events-none" aria-hidden="true"></span><img src="img/iconos/instituciones.svg" alt="" width="64" height="64" class="relative w-16 h-16"></span>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#2e5c7c] transition-colors">Instituciones y Municipios</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Conoce las instituciones y organizaciones que trabajan por el desarrollo, la promoción y la gestión turística de destinos alrededor del mundo.</p>
         </div>
-        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-red-700">
+        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-[#2e5c7c]">
           <span>Ver instituciones</span>
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </div>
@@ -278,13 +266,11 @@
       <!-- Rubro 7: Gastronomía -->
       <a href="gastronomia.html" class="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-[4px_4px_0_0_#0f172a] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#0f172a] transition group flex flex-col justify-between">
         <div>
-          <div class="w-14 h-14 rounded-xl border-2 border-slate-900 bg-amber-400 text-slate-900 flex items-center justify-center mb-4 group-hover:-rotate-6 group-hover:scale-110 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 11h18M5 11a7 7 0 0114 0M4 15h16l-1 4H5l-1-4z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-red-700 transition-colors">Gastronomía</h3>
+          <span class="icono-rubro relative inline-block w-16 h-16 mb-3" data-gesto="brindis"><span class="icono-rubro-anillo absolute inset-0 rounded-full border-2 border-[#2e5c7c] opacity-0 pointer-events-none" aria-hidden="true"></span><img src="img/iconos/gastronomia.svg" alt="" width="64" height="64" class="relative w-16 h-16"></span>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#2e5c7c] transition-colors">Gastronomía</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">Restaurantes, cafés de especialidad, pastelerías y vinos artesanales.</p>
         </div>
-        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-red-700">
+        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-[#2e5c7c]">
           <span>Ver gastronomía</span>
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </div>
@@ -293,13 +279,11 @@
       <!-- Rubro 8: Otros Servicios -->
       <a href="servicios-especiales.html" class="bg-white border-2 border-slate-900 rounded-2xl p-6 shadow-[4px_4px_0_0_#0f172a] hover:-translate-y-1 hover:shadow-[6px_6px_0_0_#0f172a] transition group flex flex-col justify-between ">
         <div>
-          <div class="w-14 h-14 rounded-xl border-2 border-slate-900 bg-red-500 text-white flex items-center justify-center mb-4 group-hover:-rotate-6 group-hover:scale-110 transition-transform">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 group-hover:text-red-700 transition-colors">Otros Servicios</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Guías, gastronomía, vino de altura, artesanías y seguros de viaje.</p>
+          <span class="icono-rubro relative inline-block w-16 h-16 mb-3" data-gesto="pulso"><span class="icono-rubro-anillo absolute inset-0 rounded-full border-2 border-[#2e5c7c] opacity-0 pointer-events-none" aria-hidden="true"></span><img src="img/iconos/otros-servicios.svg" alt="" width="64" height="64" class="relative w-16 h-16"></span>
+          <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#2e5c7c] transition-colors">Otros Servicios</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">Descubre experiencias y servicios que complementan cada viaje: guías turísticos, gastronomía local e internacional, vinos, artesanías, seguros de viaje y mucho más.</p>
         </div>
-        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-red-700">
+        <div class="mt-6 flex items-center gap-1 text-xs font-bold text-[#2e5c7c]">
           <span>Ver servicios</span>
           <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
         </div>
@@ -316,10 +300,10 @@
   <section id="empresas" class="py-16 sm:py-24 bg-white overflow-hidden scroll-mt-20">
     <div class="max-w-6xl mx-auto px-4 mb-10 text-center">
       <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-        Empresas que ya forman <span class="inline-block bg-emerald-300 px-2.5 -rotate-1 rounded-lg">parte</span>
+        Descubre quiénes ya forman <span class="inline-block bg-emerald-300 px-2.5 -rotate-1 rounded-lg">parte</span> de nuestra Guía Internacional de Turismo:
       </h2>
       <p class="text-sm sm:text-base text-slate-600 mt-3 max-w-2xl mx-auto">
-        Agencias, hoteles, gremios e instituciones que ya están en la Guía Internacional de Turismo.
+        Empresas turísticas, agencias, hoteles, operadores, gremios e instituciones que conectan destinos y oportunidades.
       </p>
     </div>
 
@@ -341,7 +325,7 @@
             Destinos para <span class="inline-block bg-red-600 text-white px-2.5 rotate-1 rounded-lg">empezar</span>
           </h2>
           <p class="text-sm sm:text-base text-slate-800 mt-3 font-medium">
-            Del altiplano a la selva y los valles: lugares que muestran lo diverso que es Bolivia.
+            Explora destinos extraordinarios, descubre nuevas culturas y déjate sorprender por la diversidad de paisajes y experiencias alrededor del mundo.
           </p>
         </div>
         <!-- Controles del Carrusel -->
@@ -468,7 +452,7 @@
         Aliados <span class="inline-block bg-red-200 px-2.5 rotate-1 rounded-lg">estratégicos</span>
       </h2>
       <p class="text-sm sm:text-base text-slate-600 mt-3">
-        Instituciones, cámaras, gremios y universidades que respaldan a la Guía Internacional de Turismo.
+        Destacamos la red institucional de cámaras, gremios y universidades que colaboran activamente con TIB Bolivia. Una alianza estratégica diseñada para conectar, promover y fortalecer la presencia de las empresas del sector en el mercado internacional.
       </p>
     </div>
 
@@ -548,10 +532,10 @@
   <!-- ========================================================= -->
   <section id="nosotros" class="max-w-4xl mx-auto px-4 py-16 sm:py-24 text-center scroll-mt-20">
     <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-      Una guía hecha por el <span class="inline-block bg-red-200 px-2.5 rotate-1 rounded-lg">propio sector</span>
+      Una iniciativa del sector turístico para <span class="inline-block bg-red-200 px-2.5 rotate-1 rounded-lg">conectar al mundo</span>:
     </h2>
     <p class="text-base sm:text-lg text-slate-600 mt-5 leading-relaxed">
-      Nació de la unión de entidades y empresas del turismo boliviano para que viajeros y empresas se encuentren de forma directa, sin intermediarios y con información verificada.
+      Nace de la unión de entidades y empresas del turismo boliviano, con la visión de construir una plataforma que conecte a viajeros y prestadores de servicios turísticos de todo el mundo, promoviendo el contacto directo y la difusión de información verificada.
     </p>
   </section>
 
@@ -588,7 +572,7 @@
       <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
         Socios <span class="inline-block bg-emerald-300 px-2.5 -rotate-1 rounded-lg">fundadores</span>
       </h2>
-      <p class="text-sm sm:text-base text-slate-600 mt-3">Quiénes impulsan la guía.</p>
+      <p class="text-sm sm:text-base text-slate-600 mt-3">Conoce a quienes hicieron posible esta iniciativa y continúan impulsando su crecimiento.</p>
     </div>
     <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       <li class="bg-red-100 border-2 border-slate-900 rounded-xl p-5 min-h-[96px] flex items-center justify-center text-center shadow-[4px_4px_0_0_#0f172a]"><h4 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-wide">SCATUR</h4></li>
@@ -604,34 +588,17 @@
   <!-- ========================================================= -->
   <!-- 10. SECCIÓN RECONOCIMIENTOS                              -->
   <!-- ========================================================= -->
-  <!-- EJEMPLO: los reconocimientos son datos de prueba; sustituir por los reales (con fecha y fuente) o quitar la sección -->
-  <section id="reconocimientos" class="bg-emerald-600 border-y-4 border-slate-900 py-16 sm:py-24 scroll-mt-20">
-    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-      <div class="lg:col-span-4">
+  <section id="reconocimientos" class="overflow-x-clip bg-emerald-600 border-y-4 border-slate-900 py-16 sm:py-24 scroll-mt-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-2xl">
         <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
           Reconocimientos
         </h2>
         <p class="text-sm sm:text-base text-emerald-50 mt-3 leading-relaxed">
-          Distinciones que respaldan a la guía y a las empresas que forman parte de ella.
+          Distinciones que ponen en valor la trayectoria y los aportes de la Guía Internacional de Turismo y quienes forman parte de nuestra comunidad turística internacional.
         </p>
       </div>
-      <ul class="lg:col-span-8 space-y-8">
-        <li data-ejemplo="reconocimiento" class="border-l-4 border-amber-400 pl-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Feria Internacional TIB</p>
-          <h3 class="text-lg font-bold text-white mt-1">Premio a la Innovación Digital</h3>
-          <p class="text-sm text-emerald-50 mt-1.5 leading-relaxed">Otorgado por la plataforma de directorios turísticos sin intermediarios.</p>
-        </li>
-        <li data-ejemplo="reconocimiento" class="border-l-4 border-amber-400 pl-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Sello de Excelencia TIP</p>
-          <h3 class="text-lg font-bold text-white mt-1">Certificación Operativa 2026</h3>
-          <p class="text-sm text-emerald-50 mt-1.5 leading-relaxed">Aval institucional sobre la seguridad y formalidad de los operadores afiliados.</p>
-        </li>
-        <li data-ejemplo="reconocimiento" class="border-l-4 border-amber-400 pl-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Cámara de Turismo</p>
-          <h3 class="text-lg font-bold text-white mt-1">Reconocimiento al Mérito Turístico</h3>
-          <p class="text-sm text-emerald-50 mt-1.5 leading-relaxed">Distinción por la promoción del turismo receptivo y sostenible en Sudamérica.</p>
-        </li>
-      </ul>
+      <div id="reconocimientos-vitrina" class="mt-10" hidden></div>
     </div>
   </section>
 
@@ -645,10 +612,10 @@
       <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-4 text-left">
           <h2 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
-            Tu empresa merece que la <span class="inline-block bg-amber-400 text-slate-900 px-2.5 -rotate-1 rounded-lg">encuentren</span>
+            Haz que tu empresa <span class="inline-block bg-amber-400 text-slate-900 px-2.5 -rotate-1 rounded-lg">llegue más lejos</span>:
           </h2>
           <p class="text-sm sm:text-base text-red-50 leading-relaxed max-w-xl">
-            Súmala a la Guía Internacional de Turismo y llega a viajeros de Bolivia y del mundo, sin comisiones ni intermediarios.
+            Forma parte de la Guía Internacional de Turismo, aumenta tu visibilidad y conecta con viajeros de Bolivia y del mundo, sin comisiones ni intermediarios.
           </p>
           <ul class="text-sm text-white space-y-2 pt-1 font-medium">
             <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5" aria-hidden="true">✓</span><span>Contacto directo con el viajero, sin comisiones</span></li>
@@ -1138,6 +1105,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/animaciones.js"></script>
+  <script src="js/iconos-rubros.js"></script>
+  <script src="data/reconocimientos.js"></script>
+  <script src="js/reconocimientos-vitrina.js"></script>
   <script src="data/mapa-geo.js"></script>
   <script src="data/mapa-datos.js"></script>
   <script src="js/mapa-interactivo.js"></script>

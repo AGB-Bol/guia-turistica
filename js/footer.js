@@ -85,10 +85,10 @@
           <div class="lg:col-span-4 space-y-4">
             <a href="${homePrefix || 'index.html'}" class="inline-flex items-center gap-3 group">
               <img
-                src="img/logo.png"
-                alt="Logo Guía Internacional de Turismo"
+                src="img/logo-blanco.png"
+                alt="Feria Internacional TIB Bolivia"
                 onerror="this.onerror=null; this.src='img/logo-placeholder.svg';"
-                class="h-9 w-auto max-w-[140px] object-contain transition-transform group-hover:scale-105"
+                class="h-10 w-auto max-w-[160px] object-contain transition-transform group-hover:scale-105"
               >
               <div class="flex flex-col">
                 <span class="font-display font-extrabold text-lg tracking-tight text-white uppercase">

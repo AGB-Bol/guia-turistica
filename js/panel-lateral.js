@@ -1,7 +1,8 @@
 /**
  * Accesos fijos (izquierda) - Guía Internacional de Turismo
- * Tres círculos con logo: Policía Turística, Red de Información Turística y
- * Secretaría Municipal (GAMLP). Cada uno abre una ventana con detalles y QR.
+ * Cuatro círculos con logo: Policía Turística, Red de Información Turística,
+ * Secretaría Municipal (GAMLP) y Think Tank. Cada uno abre una ventana con detalles
+ * al acercar el cursor (hover); en táctil o con teclado, al tocar / Enter.
  * En celular se ubican abajo a la izquierda.
  *
  * Sustituye a js/mascota.js (que se conserva en el repo pero ya no se carga).
@@ -52,8 +53,8 @@
       id: 'gamlp',
       etiqueta: 'Secretaría Municipal de Turismo',
       resumen: 'Ciudad Cultural, Turismo de Altura y Economía Naranja.',
-      logo: 'img/empresas/escudo-institucional-en-letra-dorada.webp',
-      icono: 'img/panel/gamlp-escudo.webp',
+      logo: 'img/empresas/marca-ciudad-letra-negra.webp',
+      icono: 'img/empresas/marca-ciudad-letra-negra.webp',
       fondoLogo: '#ffffff',
       titulo: 'Secretaría Municipal de Ciudad Cultural, Turismo de Altura y Economía Naranja',
       subtitulo: 'Gobierno Autónomo Municipal de La Paz · Dirección de Turismo',
@@ -65,6 +66,22 @@
       qr: 'img/panel/gamlp-welcome-center.webp',
       qrTexto: 'Welcome Center · Información turística',
       qrAncho: 'cartel'
+    },
+    {
+      // PROVISIONAL: logo y texto tomados como referencia del aliado «Tourism and Society Think Tank»
+      // (data/patrocinadores.js): logo img/empresas/8-tstt-1.webp y la descripción de una línea ya cargados
+      // en el proyecto. Reemplazar cuando se reciba el material oficial.
+      id: 'think-tank',
+      etiqueta: 'Tourism and Society Think Tank',
+      resumen: 'Pensamiento y debate sobre turismo y sociedad.',
+      logo: 'img/empresas/8-tstt-1.webp',
+      icono: 'img/empresas/8-tstt-1.webp',
+      fondoLogo: '#ffffff',
+      titulo: 'Tourism and Society Think Tank',
+      subtitulo: 'Aliado estratégico · Think tank',
+      parrafos: [
+        'Plataforma de pensamiento y debate sobre turismo y sociedad.'
+      ]
     }
   ];
 
@@ -74,7 +91,7 @@
     '.plg-circulo{all:unset;box-sizing:border-box;position:relative;cursor:pointer;width:4rem;height:4rem;border-radius:50%;background:#fff;border:2px solid #0f172a;box-shadow:3px 3px 0 0 #0f172a;display:flex;align-items:center;justify-content:center;transition:transform .15s}',
     '.plg-circulo:hover{transform:scale(1.1)}',
     '.plg-circulo:active{transform:scale(.95)}',
-    '.plg-circulo:focus-visible{outline:3px solid #dc2626;outline-offset:2px}',
+    '.plg-circulo:focus-visible{outline:3px solid #2E5C7C;outline-offset:2px}',
     '.plg-circulo img{width:70%;height:70%;object-fit:contain}',
     '.plg-nombre{position:absolute;left:calc(100% + .6rem);white-space:nowrap;padding:.3rem .6rem;border-radius:8px;background:#0f172a;color:#fff;font-size:.7rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .15s}',
     '.plg-circulo:hover .plg-nombre,.plg-circulo:focus-visible .plg-nombre{opacity:1}',
@@ -89,18 +106,18 @@
     '#plg-modal .plg-m-logo img{max-width:100%;max-height:100%;object-fit:contain}',
     '#plg-modal h2{font-family:"Bricolage Grotesque","Nunito",sans-serif;font-size:1.2rem;line-height:1.2;font-weight:800;margin:0}',
     '#plg-modal .plg-m-sub{font-size:.75rem;color:#64748b;margin:.25rem 0 0;font-weight:600}',
-    '#plg-modal .plg-m-cerrar{all:unset;cursor:pointer;margin-left:auto;flex:none;width:2.25rem;height:2.25rem;border-radius:10px;background:#fcd34d;border:2px solid #0f172a;display:flex;align-items:center;justify-content:center;align-self:flex-start}',
-    '#plg-modal .plg-m-cerrar:hover{background:#fde68a}',
-    '#plg-modal .plg-m-cerrar:focus-visible{outline:3px solid #dc2626;outline-offset:2px}',
+    '#plg-modal .plg-m-cerrar{all:unset;cursor:pointer;margin-left:auto;flex:none;width:2.25rem;height:2.25rem;border-radius:10px;background:#96CEEA;border:2px solid #0f172a;display:flex;align-items:center;justify-content:center;align-self:flex-start}',
+    '#plg-modal .plg-m-cerrar:hover{background:#BDE0F2}',
+    '#plg-modal .plg-m-cerrar:focus-visible{outline:3px solid #2E5C7C;outline-offset:2px}',
     '#plg-modal .plg-m-txt{margin:1rem 0 0;font-size:.9rem;line-height:1.6;color:#334155}',
     '#plg-modal .plg-m-txt p{margin:0 0 .7rem}',
     '#plg-modal .plg-m-qr{margin:.6rem auto 0;text-align:center}',
     '#plg-modal .plg-m-qr img{display:block;margin:0 auto;border:2px solid #0f172a;border-radius:14px;background:#fff;width:100%;max-width:17rem}',
     '#plg-modal .plg-m-qr.plg-cartel img{max-width:15rem}',
     '#plg-modal .plg-m-qr figcaption{font-size:.75rem;font-weight:700;color:#475569;margin-top:.55rem}',
-    '#plg-modal .plg-m-enlace{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:.4rem;margin-top:.4rem;padding:.55rem .9rem;border:2px solid #0f172a;border-radius:12px;background:#fcd34d;font-size:.8rem;font-weight:800}',
-    '#plg-modal .plg-m-enlace:hover{background:#fbbf24}',
-    '#plg-modal .plg-m-enlace:focus-visible{outline:3px solid #dc2626;outline-offset:2px}',
+    '#plg-modal .plg-m-enlace{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:.4rem;margin-top:.4rem;padding:.55rem .9rem;border:2px solid #0f172a;border-radius:12px;background:#96CEEA;font-size:.8rem;font-weight:800}',
+    '#plg-modal .plg-m-enlace:hover{background:#6FBBE0}',
+    '#plg-modal .plg-m-enlace:focus-visible{outline:3px solid #2E5C7C;outline-offset:2px}',
     '@media (prefers-reduced-motion:reduce){.plg-circulo,#plg-overlay,#plg-modal{transition:none}}'
   ].join('\n');
 
@@ -116,7 +133,8 @@
   }
 
   // ---- Construcción --------------------------------------------------------
-  var panel, overlay, modal, ultimoFoco = null;
+  var RETRASO_HOVER = 180; // ms de pausa del cursor sobre el círculo antes de abrir
+  var panel, overlay, modal, ultimoFoco = null, temporizador = null, bloqueado = false;
 
   function construir() {
     if (document.getElementById('plg-panel')) return;
@@ -136,10 +154,31 @@
     }).join('');
     document.body.appendChild(panel);
 
+    // Clic / Enter (teclado y pantallas táctiles)
     panel.addEventListener('click', function (ev) {
       var t = ev.target.closest('.plg-circulo');
-      if (t) abrirModal(t.getAttribute('data-id'));
+      if (t) { clearTimeout(temporizador); abrirModal(t.getAttribute('data-id')); }
     });
+
+    // Hover (ratón): al acercar el cursor al círculo se abre la ventana tras una pausa
+    // corta (evita aperturas por pasar de largo). Tras cerrar, no se reabre hasta que el
+    // cursor salga del panel.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      panel.addEventListener('mouseover', function (ev) {
+        var t = ev.target.closest('.plg-circulo');
+        if (!t || bloqueado || overlay.classList.contains('plg-visible')) return;
+        if (ev.relatedTarget && t.contains(ev.relatedTarget)) return;
+        clearTimeout(temporizador);
+        temporizador = setTimeout(function () { abrirModal(t.getAttribute('data-id')); }, RETRASO_HOVER);
+      });
+      panel.addEventListener('mouseout', function (ev) {
+        var t = ev.target.closest('.plg-circulo');
+        if (t && !(ev.relatedTarget && t.contains(ev.relatedTarget))) clearTimeout(temporizador);
+      });
+      document.addEventListener('mousemove', function (ev) {
+        if (bloqueado && !ev.target.closest('#plg-panel')) bloqueado = false;
+      }, { passive: true });
+    }
 
     overlay = document.createElement('div');
     overlay.id = 'plg-overlay';
@@ -188,6 +227,7 @@
   }
 
   function cerrarModal() {
+    bloqueado = true; // no reabrir por hover hasta que el cursor salga del panel
     overlay.classList.remove('plg-visible');
     document.body.style.overflow = '';
     if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();

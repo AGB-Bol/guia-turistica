@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><svg id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><style>.fondo{fill:#2e5c7c;stroke-width:0px;}.trazo{fill:none;stroke:#fcfdfd;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;}</style></defs>
+<!-- Mismo hexágono azul de los demás iconos -->
+<path class="fondo" d="M149.93,268.26c-13.96,0-27.93.01-41.89,0-14.2-.02-25.22-6.62-32.77-18.75-16.44-26.41-32.47-53.1-48.65-79.69-8.04-13.22-7.84-26.8-.2-39.82,15.77-26.86,31.84-53.52,48.18-80,7.1-11.51,17.83-17.88,31.03-18.02,29.32-.33,58.65-.3,87.97-.03,13.88.13,24.48,7.43,31.85,19.26,16.19,26,32.15,52.17,47.87,78.49,8.08,13.53,8.06,27.58-.14,41.18-15.7,26.05-31.44,52.08-47.45,77.92-8,12.92-19.63,19.53-34.61,19.43-13.73-.09-27.46-.02-41.19-.02v.06Z"/>
+<!-- Cubiertos: tenedor (izquierda) y cuchillo (derecha) -->
+<path class="trazo" d="M103 78v50a14 14 0 0 0 14 14h0a14 14 0 0 0 14-14V78M117 78v64M117 142v82"/>
+<path class="trazo" d="M185 224V78c-22 8-32 36-32 66h32"/>
+</svg>
