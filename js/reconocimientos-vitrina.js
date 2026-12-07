@@ -35,13 +35,13 @@
     ".rv-panel{position:relative;flex:0 0 86vw;max-width:26rem;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:1.25rem}" +
     ".rv-anio{position:absolute;top:-.5rem;left:50%;transform:translateX(-50%);font-weight:800;line-height:1;font-size:7rem;" +
     "color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.22);letter-spacing:-.04em;pointer-events:none;user-select:none;z-index:0}" +
-    ".rv-escena{position:relative;z-index:1;width:100%;display:flex;justify-content:center;perspective:900px;cursor:zoom-in;outline:none}" +
+    ".rv-escena{position:relative;z-index:1;width:100%;display:flex;justify-content:center;perspective:900px;cursor:pointer;outline:none}" +
     ".rv-escena:focus-visible .rv-marco{box-shadow:0 0 0 3px #fff}" +
     ".rv-flota{position:relative;width:min(74vw,17rem)}" +
     ".rv-marco{position:relative;aspect-ratio:4/5;width:100%;transform-style:preserve-3d;will-change:transform}" +
     ".rv-marco.rv-recorte{overflow:hidden;border-radius:1.5rem;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(186,230,253,.9));box-shadow:0 0 0 3px #0f172a}" +
     ".rv-img{width:100%;height:100%;object-fit:contain;transform:scale(var(--z,1));transform-origin:var(--ox,50%) var(--oy,50%);" +
-    "filter:drop-shadow(0 22px 22px rgba(2,28,40,.45));-webkit-user-drag:none;user-select:none}" +
+    "-webkit-user-drag:none;user-select:none}" +
     ".rv-recorte .rv-img{filter:none}" +
     ".rv-suelo{position:absolute;left:8%;right:8%;bottom:-.75rem;height:1.6rem;border-radius:50%;" +
     "background:radial-gradient(ellipse at center,rgba(2,28,40,.55),rgba(2,28,40,0) 70%);filter:blur(4px);z-index:-1}" +
@@ -49,30 +49,22 @@
     ".rv-chip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#6FBBE0;color:#0f172a;border-radius:.375rem;padding:.2rem .55rem}" +
     ".rv-prov{position:absolute;top:.6rem;left:.6rem;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:rgba(15,23,42,.85);color:#fff;border-radius:.375rem;padding:.2rem .5rem;z-index:3}" +
     ".rv-progreso{display:none}" +
-    // Cursor "Interactuar"
-    ".rv-cursor{position:fixed;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#96CEEA;color:#0f172a;" +
-    "border:2px solid #0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;" +
-    "font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;z-index:9500;opacity:0;transform:scale(0)}" +
-    ".rv-cursor svg{width:18px;height:18px}" +
-    "@media (hover:hover) and (pointer:fine){.rv-escena{cursor:none}}" +
-    // Vista ampliada
-    ".rv-lb{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:1rem;" +
-    "background:rgba(6,30,44,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;overscroll-behavior:contain}" +
+    // Etiqueta "Interactuar": pequeña, junto al puntero (el cursor del sistema se mantiene)
+    ".rv-cursor{position:fixed;left:0;top:0;display:flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:999px;" +
+    "background:#96CEEA;color:#0f172a;border:1.5px solid #0f172a;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;" +
+    "white-space:nowrap;pointer-events:none;z-index:9500;opacity:0;margin:18px 0 0 16px}" +
+    ".rv-cursor svg{width:12px;height:12px}" +
+    // Vista ampliada: solo la imagen; el texto queda en un costado
+    ".rv-lb{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;" +
+    "background:rgba(6,30,44,.96);opacity:0;visibility:hidden}" +
     ".rv-lb.abierto{visibility:visible}" +
-    ".rv-lb-caja{display:flex;flex-direction:column;align-items:center;gap:1.25rem;max-height:100%;overflow-y:auto;width:100%;max-width:70rem;padding:3rem 0 1rem}" +
-    ".rv-lb-escena{perspective:1100px;flex:none;display:flex;justify-content:center}" +
-    ".rv-lb-marco{position:relative;aspect-ratio:4/5;height:min(56vh,34rem);transform-style:preserve-3d;will-change:transform}" +
+    ".rv-lb-escena{perspective:1200px;display:flex;justify-content:center;align-items:center;width:100%;height:100%}" +
+    ".rv-lb-marco{position:relative;aspect-ratio:4/5;height:min(70vh,92vw*1.25);max-width:92vw;transform-style:preserve-3d;will-change:transform}" +
     ".rv-lb-marco.rv-recorte{overflow:hidden;border-radius:1.5rem;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(186,230,253,.9));box-shadow:0 0 0 3px #0f172a}" +
-    ".rv-lb-marco .rv-img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}" +
-    ".rv-lb-marco.rv-recorte .rv-img{filter:none}" +
-    ".rv-lb-texto{color:#fff;max-width:26rem;width:100%}" +
-    ".rv-lb-btn{position:absolute;width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.1);color:#fff;" +
-    "display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}" +
+    ".rv-lb-texto{position:absolute;left:1rem;right:1rem;bottom:1rem;color:#fff;padding:2.5rem .25rem 0;background:linear-gradient(to top,rgba(6,30,44,.95) 40%,rgba(6,30,44,0));pointer-events:none}" +
+    ".rv-lb-btn{position:absolute;top:1rem;right:1rem;width:2.5rem;height:2.5rem;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.1);color:#fff;" +
+    "display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;z-index:2}" +
     ".rv-lb-btn:hover,.rv-lb-btn:focus-visible{background:#96CEEA;color:#0f172a;outline:none}" +
-    ".rv-lb-cerrar{top:1rem;right:1rem}" +
-    ".rv-lb-ant,.rv-lb-sig{top:50%;margin-top:-1.375rem}" +
-    ".rv-lb-ant{left:1rem}.rv-lb-sig{right:1rem}" +
-    "@media (max-width:1023px){.rv-lb-ant,.rv-lb-sig{top:auto;bottom:1rem;margin:0}.rv-lb-ant{left:calc(50% - 3.5rem)}.rv-lb-sig{right:calc(50% - 3.5rem)}.rv-lb-caja{padding-bottom:4.5rem}}" +
     // Escritorio: panel en fila
     "@media (min-width:1024px){" +
     ".rv-panel{flex:0 0 min(980px,78vw);max-width:none;flex-direction:row;align-items:center;gap:3.5rem;scroll-snap-align:none}" +
@@ -80,8 +72,8 @@
     ".rv-flota{width:auto;height:min(62vh,34rem);aspect-ratio:4/5;flex:none}" +
     ".rv-escena{width:auto;flex:none}" +
     ".rv-texto{max-width:26rem}" +
-    ".rv-lb-caja{flex-direction:row;justify-content:center;gap:4rem;padding:2rem 5rem}" +
-    ".rv-lb-marco{height:min(82vh,52rem)}}" +
+    ".rv-lb-marco{height:min(94vh,66rem)}" +
+    ".rv-lb-texto{left:2.5vw;right:auto;bottom:2.5rem;width:16rem;padding:0;background:none}}" +
     // Modo fijado (escritorio con movimiento)
     ".rv-modo-pin .rv-pin{height:calc(100vh - 4rem);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:0}" +
     ".rv-modo-pin .rv-pista{overflow:visible;scroll-snap-type:none;width:max-content;gap:3rem;padding:0 11vw;align-items:center}" +
@@ -140,104 +132,128 @@
     // El <html> usa scroll-smooth: durante el cálculo de ScrollTrigger hay que desactivarlo,
     // o las posiciones del pin salen mal y la entrada/salida se vuelve brusca.
     var html = document.documentElement;
+    // Con scroll restaurado por el navegador, el pin se calcula desfasado; se prefiere empezar desde arriba.
+    if ("scrollRestoration" in history && !location.hash) history.scrollRestoration = "manual";
     ScrollTrigger.addEventListener("refreshInit", function () { html.style.scrollBehavior = "auto"; });
     ScrollTrigger.addEventListener("refresh", function () { html.style.scrollBehavior = ""; });
+    // Los refrescos automáticos (carga, resize) pueden medir con la página ya desplazada y descuadrar el pin:
+    // se hacen a mano, siempre midiendo desde arriba y volviendo luego al mismo punto.
+    ScrollTrigger.config({ autoRefreshEvents: "visibilitychange,DOMContentLoaded" });
+    var refrescarSeguro = function () {
+      var y = window.pageYOffset;
+      html.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      ScrollTrigger.refresh();
+      window.scrollTo(0, y);
+      html.style.scrollBehavior = "";
+    };
+    var tRefresco = null;
+    window.addEventListener("load", function () { refrescarSeguro(); });
+    window.addEventListener("resize", function () { clearTimeout(tRefresco); tRefresco = setTimeout(refrescarSeguro, 250); });
   }
 
-  /* ---------- Cursor "Interactuar" ---------- */
-  var cursor = null, mover = null;
+  /* ---------- Etiqueta "Interactuar" (pequeña, junto al puntero) ---------- */
+  var etiqueta = null, qx = null, qy = null;
   if (hayGsap && punteroFino) {
-    cursor = document.createElement("div");
-    cursor.className = "rv-cursor";
-    cursor.setAttribute("aria-hidden", "true");
-    cursor.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Interactuar';
-    document.body.appendChild(cursor);
-    var qx = gsap.quickTo(cursor, "x", { duration: 0.28, ease: "power3.out" });
-    var qy = gsap.quickTo(cursor, "y", { duration: 0.28, ease: "power3.out" });
-    mover = function (ev) { qx(ev.clientX); qy(ev.clientY); };
+    etiqueta = document.createElement("div");
+    etiqueta.className = "rv-cursor";
+    etiqueta.setAttribute("aria-hidden", "true");
+    etiqueta.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Interactuar';
+    document.body.appendChild(etiqueta);
+    qx = gsap.quickTo(etiqueta, "x", { duration: 0.12, ease: "power2.out" });
+    qy = gsap.quickTo(etiqueta, "y", { duration: 0.12, ease: "power2.out" });
   }
-  function cursorMostrar(ev) {
-    if (!cursor) return;
-    gsap.set(cursor, { x: ev.clientX, y: ev.clientY });
-    gsap.to(cursor, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)", overwrite: "auto" });
+  var etiquetaVisible = false;
+  function etiquetaMover(ev) {
+    if (!etiqueta) return;
+    if (!etiquetaVisible) {
+      etiquetaVisible = true;
+      gsap.set(etiqueta, { x: ev.clientX, y: ev.clientY });
+      gsap.to(etiqueta, { opacity: 1, duration: 0.15, overwrite: "auto" });
+    }
+    qx(ev.clientX); qy(ev.clientY);
   }
-  function cursorOcultar() {
-    if (cursor) gsap.to(cursor, { opacity: 0, scale: 0, duration: 0.2, ease: "power2.in", overwrite: "auto" });
+  function etiquetaOcultar() {
+    if (!etiqueta || !etiquetaVisible) return;
+    etiquetaVisible = false;
+    gsap.to(etiqueta, { opacity: 0, duration: 0.12, overwrite: "auto" });
   }
+  // Al hacer scroll el premio se mueve bajo el puntero: la etiqueta se oculta hasta el siguiente movimiento
+  window.addEventListener("scroll", etiquetaOcultar, { passive: true });
 
-  /* ---------- Giro 3D (compartido: miniaturas y vista ampliada) ---------- */
+  /* ---------- Giro 3D ---------- */
   function giro3d(zona, marco, fuerzaY, fuerzaX, escalaHover) {
     if (!hayGsap || !punteroFino) return;
+    var dame = function () { return typeof marco === "function" ? marco() : marco; };
     zona.addEventListener("pointermove", function (ev) {
+      var m = dame();
+      if (!m) return;
       var r = zona.getBoundingClientRect();
       var x = (ev.clientX - r.left) / r.width - 0.5;
       var y = (ev.clientY - r.top) / r.height - 0.5;
-      gsap.to(marco, { rotationY: x * fuerzaY, rotationX: -y * fuerzaX, scale: escalaHover, duration: 0.5, ease: "power3.out", transformPerspective: 1000, overwrite: "auto" });
+      gsap.to(m, { rotationY: x * fuerzaY, rotationX: -y * fuerzaX, scale: escalaHover, duration: 0.5, ease: "power3.out", transformPerspective: 1100, overwrite: "auto" });
     });
     zona.addEventListener("pointerleave", function () {
-      gsap.to(marco, { rotationY: 0, rotationX: 0, scale: 1, duration: 0.7, ease: "power3.out", overwrite: "auto" });
+      var m = dame();
+      if (m) gsap.to(m, { rotationY: 0, rotationX: 0, scale: 1, duration: 0.7, ease: "power3.out", overwrite: "auto" });
     });
   }
 
-  /* ---------- Vista ampliada ---------- */
+  /* ---------- Vista ampliada: solo la imagen de ese premio; texto al costado ---------- */
   var lb = document.createElement("div");
   lb.className = "rv-lb";
   lb.setAttribute("role", "dialog");
   lb.setAttribute("aria-modal", "true");
   lb.innerHTML =
-    '<button type="button" class="rv-lb-btn rv-lb-cerrar" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-    '<button type="button" class="rv-lb-btn rv-lb-ant" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
-    '<button type="button" class="rv-lb-btn rv-lb-sig" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>' +
-    '<div class="rv-lb-caja"><div class="rv-lb-escena"></div><div class="rv-lb-texto"></div></div>';
+    '<button type="button" class="rv-lb-btn" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+    '<div class="rv-lb-escena"></div><div class="rv-lb-texto"></div>';
   document.body.appendChild(lb);
   var lbEscena = lb.querySelector(".rv-lb-escena");
   var lbTexto = lb.querySelector(".rv-lb-texto");
-  var lbCaja = lb.querySelector(".rv-lb-caja");
-  var indice = 0, abierto = false, ultimoFoco = null;
+  var lbCerrar = lb.querySelector(".rv-lb-btn");
+  var abierto = false, ultimoFoco = null;
+  var marcoGrande = function () { return lbEscena.firstChild; };
+  giro3d(lb, marcoGrande, 16, 12, 1.02);
 
-  function pintar(i) {
-    indice = (i + datos.length) % datos.length;
-    var r = datos[indice];
-    lbEscena.innerHTML = marcoHtml(r, "rv-lb-marco");
-    lbTexto.innerHTML = textoHtml(r, true);
-    lb.setAttribute("aria-label", r.titulo);
-    if (hayGsap) {
-      giro3d(lbEscena, lbEscena.firstChild, 26, 20, 1.04);
-      gsap.fromTo(lbCaja.children, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.07, ease: "power3.out" });
-    }
+  function textoLateral(r) {
+    return (
+      '<span class="rv-chip">' + esc(r.tipo) + "</span>" +
+      '<time datetime="' + esc(r.fechaOrden) + '" class="block text-[11px] font-semibold text-emerald-50 mt-2">' + esc(r.fecha) + "</time>" +
+      '<p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mt-2">' + esc(r.entidad) + "</p>" +
+      '<h3 class="text-base font-extrabold text-white mt-1 leading-snug">' + esc(r.titulo) + "</h3>" +
+      '<p class="text-xs text-emerald-50 mt-2 leading-relaxed" style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">' + esc(r.motivo) + "</p>"
+    );
   }
   function abrir(i) {
+    var r = datos[i];
     ultimoFoco = document.activeElement;
     abierto = true;
+    etiquetaOcultar();
+    lbEscena.innerHTML = marcoHtml(r, "rv-lb-marco");
+    lbTexto.innerHTML = textoLateral(r);
+    lb.setAttribute("aria-label", r.titulo);
     lb.classList.add("abierto");
-    pintar(i);
-    cursorOcultar();
     if (hayGsap) {
-      gsap.to(lb, { opacity: 1, duration: 0.25, ease: "power2.out" });
-      gsap.fromTo(lbEscena, { scale: 0.78, rotationY: -25 }, { scale: 1, rotationY: 0, duration: 0.6, ease: "back.out(1.3)", overwrite: "auto" });
+      gsap.to(lb, { opacity: 1, duration: 0.2, ease: "power2.out" });
+      gsap.fromTo(marcoGrande(), { scale: 0.85, rotationY: -18 }, { scale: 1, rotationY: 0, duration: 0.5, ease: "power3.out", transformPerspective: 1100 });
+      gsap.fromTo(lbTexto, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4, delay: 0.1, ease: "power3.out" });
     } else lb.style.opacity = 1;
-    lb.querySelector(".rv-lb-cerrar").focus();
+    lbCerrar.focus();
   }
   function cerrar() {
     if (!abierto) return;
     abierto = false;
     var fin = function () { lb.classList.remove("abierto"); lb.style.opacity = 0; if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus(); };
-    if (hayGsap) gsap.to(lb, { opacity: 0, duration: 0.2, ease: "power2.in", onComplete: fin });
+    if (hayGsap) gsap.to(lb, { opacity: 0, duration: 0.18, ease: "power2.in", onComplete: fin });
     else fin();
   }
-  lb.querySelector(".rv-lb-cerrar").addEventListener("click", cerrar);
-  lb.querySelector(".rv-lb-ant").addEventListener("click", function () { pintar(indice - 1); });
-  lb.querySelector(".rv-lb-sig").addEventListener("click", function () { pintar(indice + 1); });
-  lb.addEventListener("click", function (ev) { if (ev.target === lb || ev.target === lbCaja) cerrar(); });
-  // Evita que la página de fondo se desplace mientras la vista está abierta
-  lb.addEventListener("wheel", function (ev) { if (!lbCaja.contains(ev.target) || lbCaja.scrollHeight <= lbCaja.clientHeight) ev.preventDefault(); }, { passive: false });
-  document.addEventListener("keydown", function (ev) {
-    if (!abierto) return;
-    if (ev.key === "Escape") cerrar();
-    else if (ev.key === "ArrowLeft") pintar(indice - 1);
-    else if (ev.key === "ArrowRight") pintar(indice + 1);
-  });
+  lbCerrar.addEventListener("click", cerrar);
+  // Clic fuera de la imagen cierra
+  lb.addEventListener("click", function (ev) { if (!ev.target.closest(".rv-lb-marco") && ev.target !== lbCerrar && !lbCerrar.contains(ev.target)) cerrar(); });
+  // La página de fondo no se desplaza mientras está abierta (no hay barra de desplazamiento propia)
+  lb.addEventListener("wheel", function (ev) { ev.preventDefault(); }, { passive: false });
+  document.addEventListener("keydown", function (ev) { if (abierto && ev.key === "Escape") cerrar(); });
 
   /* ---------- Interacción en cada premio ---------- */
   paneles.forEach(function (p, i) {
@@ -246,10 +262,9 @@
     escena.addEventListener("keydown", function (ev) {
       if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); abrir(i); }
     });
-    if (cursor) {
-      escena.addEventListener("pointerenter", cursorMostrar);
-      escena.addEventListener("pointermove", mover);
-      escena.addEventListener("pointerleave", cursorOcultar);
+    if (etiqueta) {
+      escena.addEventListener("pointermove", etiquetaMover);
+      escena.addEventListener("pointerleave", etiquetaOcultar);
     }
     giro3d(escena, p.querySelector(".rv-marco"), 22, 16, 1.06);
   });
@@ -268,6 +283,8 @@
     var partes = Array.prototype.map.call(paneles, function (p) {
       return {
         panel: p,
+        centro: 0,
+        ancho: 0,
         anio: gsap.quickSetter(p.querySelector(".rv-anio"), "x", "px"),
         flota: p.querySelector(".rv-flota"),
         flotaX: gsap.quickSetter(p.querySelector(".rv-flota"), "x", "px"),
@@ -276,11 +293,14 @@
     });
 
     // Parallax: el año se mueve más que el premio; ambos según su distancia al centro de la pantalla
+    function medir() {
+      partes.forEach(function (o) { o.ancho = o.panel.offsetWidth; o.centro = o.panel.offsetLeft + o.ancho / 2; });
+    }
     function actualizar() {
       var vw = window.innerWidth;
+      var px = gsap.getProperty(pista, "x");
       partes.forEach(function (o) {
-        var r = o.panel.getBoundingClientRect();
-        var t = (r.left + r.width / 2 - vw / 2) / (vw / 2 + r.width / 2); // -1 (salió izq.) … 1 (entra der.)
+        var t = (o.centro + px - vw / 2) / (vw / 2 + o.ancho / 2); // -1 (salió izq.) … 1 (entra der.)
         t = Math.max(-1.2, Math.min(1.2, t));
         o.anio(t * 140);
         o.flotaX(t * 70);
@@ -306,15 +326,25 @@
     linea.to({}, { duration: HOLD });
     linea.to(pista, { x: function () { return -recorrido(); }, duration: 1, ease: "power1.inOut" });
     linea.to({}, { duration: HOLD });
+    medir();
+    ScrollTrigger.addEventListener("refresh", medir);
     actualizar();
 
     // Flotación suave, desfasada por premio
+    // (solo mientras el premio está en pantalla, para no gastar recursos con los que no se ven)
+    var observador = "IntersectionObserver" in window ? new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) { en.target._flota && en.target._flota.paused(!en.isIntersecting); });
+    }) : null;
     partes.forEach(function (o, i) {
-      gsap.to(o.flota, { y: -12, duration: 2.6 + (i % 3) * 0.3, ease: "sine.inOut", yoyo: true, repeat: -1, delay: i * 0.2 });
+      var tw = gsap.to(o.flota, { y: -12, duration: 2.6 + (i % 3) * 0.3, ease: "sine.inOut", yoyo: true, repeat: -1, delay: i * 0.2, paused: !!observador });
+      if (observador) { o.panel._flota = tw; observador.observe(o.panel); }
     });
 
-    return function () { raiz.classList.remove("rv-modo-pin"); };
+    return function () {
+      raiz.classList.remove("rv-modo-pin");
+      ScrollTrigger.removeEventListener("refresh", medir);
+      if (observador) observador.disconnect();
+    };
   });
 
-  window.addEventListener("load", function () { ScrollTrigger.refresh(); });
 })();
