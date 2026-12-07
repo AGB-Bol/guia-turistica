@@ -1,7 +1,8 @@
 /**
  * Accesos fijos (izquierda) - Guía Internacional de Turismo
- * Tres círculos con logo: Policía Turística, Red de Información Turística y
- * Secretaría Municipal (GAMLP). Cada uno abre una ventana con detalles y QR.
+ * Cuatro círculos con logo: Policía Turística, Red de Información Turística,
+ * Secretaría Municipal (GAMLP) y Think Tank. Cada uno abre una ventana con detalles
+ * al acercar el cursor (hover); en táctil o con teclado, al tocar / Enter.
  * En celular se ubican abajo a la izquierda.
  *
  * Sustituye a js/mascota.js (que se conserva en el repo pero ya no se carga).
@@ -52,8 +53,8 @@
       id: 'gamlp',
       etiqueta: 'Secretaría Municipal de Turismo',
       resumen: 'Ciudad Cultural, Turismo de Altura y Economía Naranja.',
-      logo: 'img/empresas/escudo-institucional-en-letra-dorada.webp',
-      icono: 'img/panel/gamlp-escudo.webp',
+      logo: 'img/empresas/marca-ciudad-letra-negra.webp',
+      icono: 'img/empresas/marca-ciudad-letra-negra.webp',
       fondoLogo: '#ffffff',
       titulo: 'Secretaría Municipal de Ciudad Cultural, Turismo de Altura y Economía Naranja',
       subtitulo: 'Gobierno Autónomo Municipal de La Paz · Dirección de Turismo',
@@ -65,6 +66,22 @@
       qr: 'img/panel/gamlp-welcome-center.webp',
       qrTexto: 'Welcome Center · Información turística',
       qrAncho: 'cartel'
+    },
+    {
+      // PROVISIONAL: logo y texto tomados como referencia del aliado «Tourism and Society Think Tank»
+      // (data/patrocinadores.js). Reemplazar cuando se reciba el material oficial.
+      id: 'think-tank',
+      etiqueta: 'Tourism and Society Think Tank',
+      resumen: 'Pensamiento y debate sobre turismo y sociedad.',
+      logo: 'img/empresas/8-tstt-1.webp',
+      icono: 'img/empresas/8-tstt-1.webp',
+      fondoLogo: '#ffffff',
+      titulo: 'Tourism and Society Think Tank',
+      subtitulo: 'Aliado estratégico · Think tank',
+      parrafos: [
+        'Plataforma de pensamiento y debate sobre turismo y sociedad. Reúne a profesionales, académicos y empresas del sector para analizar el rol del turismo en el desarrollo de los destinos y de sus comunidades.',
+        'Es aliado de la Guía Internacional de Turismo en la generación de ideas, estudios y conversaciones que fortalecen el sector.'
+      ]
     }
   ];
 
@@ -116,7 +133,8 @@
   }
 
   // ---- Construcción --------------------------------------------------------
-  var panel, overlay, modal, ultimoFoco = null;
+  var RETRASO_HOVER = 180; // ms de pausa del cursor sobre el círculo antes de abrir
+  var panel, overlay, modal, ultimoFoco = null, temporizador = null, bloqueado = false;
 
   function construir() {
     if (document.getElementById('plg-panel')) return;
@@ -136,10 +154,31 @@
     }).join('');
     document.body.appendChild(panel);
 
+    // Clic / Enter (teclado y pantallas táctiles)
     panel.addEventListener('click', function (ev) {
       var t = ev.target.closest('.plg-circulo');
-      if (t) abrirModal(t.getAttribute('data-id'));
+      if (t) { clearTimeout(temporizador); abrirModal(t.getAttribute('data-id')); }
     });
+
+    // Hover (ratón): al acercar el cursor al círculo se abre la ventana tras una pausa
+    // corta (evita aperturas por pasar de largo). Tras cerrar, no se reabre hasta que el
+    // cursor salga del panel.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      panel.addEventListener('mouseover', function (ev) {
+        var t = ev.target.closest('.plg-circulo');
+        if (!t || bloqueado || overlay.classList.contains('plg-visible')) return;
+        if (ev.relatedTarget && t.contains(ev.relatedTarget)) return;
+        clearTimeout(temporizador);
+        temporizador = setTimeout(function () { abrirModal(t.getAttribute('data-id')); }, RETRASO_HOVER);
+      });
+      panel.addEventListener('mouseout', function (ev) {
+        var t = ev.target.closest('.plg-circulo');
+        if (t && !(ev.relatedTarget && t.contains(ev.relatedTarget))) clearTimeout(temporizador);
+      });
+      document.addEventListener('mousemove', function (ev) {
+        if (bloqueado && !ev.target.closest('#plg-panel')) bloqueado = false;
+      }, { passive: true });
+    }
 
     overlay = document.createElement('div');
     overlay.id = 'plg-overlay';
@@ -188,6 +227,7 @@
   }
 
   function cerrarModal() {
+    bloqueado = true; // no reabrir por hover hasta que el cursor salga del panel
     overlay.classList.remove('plg-visible');
     document.body.style.overflow = '';
     if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
