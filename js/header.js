@@ -38,9 +38,9 @@
           <img 
             id="site-logo"
             src="img/logo.png" 
-            alt="Logo"
+            alt="Feria Internacional TIB Bolivia"
             onerror="this.onerror=null; this.src='img/logo-placeholder.svg';" 
-            class="h-9 w-auto max-w-[150px] object-contain transition-transform group-hover:scale-105"
+            class="h-10 w-auto max-w-[170px] object-contain transition-transform group-hover:scale-105"
           >
         </div>
         <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 uppercase">
