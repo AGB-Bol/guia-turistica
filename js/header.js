@@ -19,6 +19,7 @@
     { href: "transporte.html", text: "Transporte" },
     { href: "embajadas.html", text: "Embajadas y Consulados" },
     { href: "instituciones.html", text: "Instituciones y Municipios" },
+    { href: "gastronomia.html", text: "Gastronomía" },
     { href: "servicios-especiales.html", text: "Otros Servicios" },
   ];
 

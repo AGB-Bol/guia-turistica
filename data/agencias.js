@@ -56,7 +56,7 @@ window.DATOS_AGENCIAS = [
     email: "reservas@rahimatravel.com",
     web: "https://www.rahimatravel.com/",
     direccion: "Avenida Piraí, 302",
-    facebook: "https://www.facebook.com/rahimatravel",
+    facebook: "https://www.facebook.com/share/1GaHvMpbdW/?mibextid=wwXIfr",
     instagram: "https://www.instagram.com/rahimatravel",
     logo: "img/logo-cuadrado.svg"
   },
@@ -135,24 +135,6 @@ window.DATOS_AGENCIAS = [
     logo: "img/logo-cuadrado.svg"
   },
   {
-    id: "ag-08",
-    nombre: "SAJAMA EXPEDICIONES",
-    representado: "Monica Aramayo",
-    cargo: "Administracion",
-    categoria: "Turismo Receptivo",
-    tipo: "receptivo",
-    pais: "Bolivia",
-    departamento: "potosi",
-    ciudad: "Uyuni",
-    descripcion: "Es una operadora de turismo con más de 20 años de experiencia en el rubro, creando viajes que se convierten en recuerdos para toda la vida. Nos especializamos en explorar la magia del Salar de Uyuni y la Reserva Eduardo Avaroa, descubriendo junto a nuestros viajeros desiertos, lagunas de colores, formaciones rocosas y paisajes únicos. Nuestro propósito es que cada viaje sea una experiencia auténtica, segura e inolvidable, que permita descubrir la esencia y la belleza incomparable de Bolivia.",
-    contacto: "591 67940802",
-    email: "expedicionessajamauyuni@gmail.com",
-    direccion: "Av Ferroviaria entre Calle Bolivar",
-    facebook: "https://www.facebook.com/share/1cL1D9T1CN/",
-    instagram: "https://www.instagram.com/pdritouyunibolivia?utm_source=qr&igsh=MTR4NnpoZnVjMzNlZQ==",
-    logo: "img/logo-cuadrado.svg"
-  },
-  {
     id: "ag-09",
     nombre: "TITICACA BOLIVIA TOUR",
     representado: "Miguel Angel Poma · Aydde Villanueva",
@@ -186,6 +168,7 @@ window.DATOS_AGENCIAS = [
     direccion: "Av Ferroviaria entre Calle Bolivar",
     facebook: "https://www.facebook.com/share/1cL1D9T1CN/",
     instagram: "https://www.instagram.com/pdritouyunibolivia?utm_source=qr&igsh=MTR4NnpoZnVjMzNlZQ==",
+    web: "https://expedicionessajama.com",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -204,6 +187,7 @@ window.DATOS_AGENCIAS = [
     direccion: "AV FERROVARIA ENTRE AVENIDA BOLIVAR",
     facebook: "https://www.facebook.com/PdritoUyuniBolivia?rdid=n2Q5vxdJjRzGTbE1&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1cL1D9T1CN#",
     instagram: "https://www.instagram.com/pdritouyunibolivia?utm_source=qr&igsh=MTR4NnpoZnVjMzNlZQ==",
+    web: "https://sajamaexpediciones.com",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -274,6 +258,7 @@ window.DATOS_AGENCIAS = [
     direccion: "Calle Santa Cruz, lado SEGIP",
     facebook: "https://www.facebook.com/share/19RiDPYfTR/",
     instagram: "https://www.instagram.com/reinadeenin?stkn=Nm9qOTV5azMwazRo",
+    web: "https://www.reinadeenin.com",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -309,6 +294,7 @@ window.DATOS_AGENCIAS = [
     direccion: "AV SAN MARTIN NRO 7",
     facebook: "https://www.facebook.com/share/18SYACvw6M/",
     instagram: "https://www.instagram.com/clubvacacional.yotau?stkn=MXgwZmtubjZ0eDlhYw==",
+    web: "https://www.clubyotau.com.bo",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -327,6 +313,7 @@ window.DATOS_AGENCIAS = [
     direccion: "CALLE CAMARGO N 373",
     facebook: "https://www.facebook.com/share/1BupjZgP31/",
     instagram: "https://www.instagram.com/bolivia.specialist?stkn=ZGRhY3RrMGkwamQw",
+    web: "https://www.boliviaspecialist.com",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -378,6 +365,7 @@ window.DATOS_AGENCIAS = [
     contacto: "75006002",
     email: "misionaltours@hotmail.com",
     direccion: "Rene Moreno 148",
+    web: "https://www.misionaltours.com",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -396,6 +384,7 @@ window.DATOS_AGENCIAS = [
     direccion: "Calle Sagarnaga #189 Esq. Murillo, Galería “Doryan”, Oficina 101, Primer Nivel",
     facebook: "https://www.facebook.com/barracudabiking",
     instagram: "https://www.instagram.com/barracudabiking==",
+    web: "https://www.barracudabiking.com",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -413,6 +402,8 @@ window.DATOS_AGENCIAS = [
     email: "miramartoursbolivia@gmail.com",
     direccion: "Bella Vista Calle 5 No 129",
     facebook: "https://www.facebook.com/share/1E9tWuiZVZ/",
+    web: "https://www.miramartoursbolivia.com",
+    instagram: "https://www.instagram.com/miramartoursbolivia",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -429,6 +420,8 @@ window.DATOS_AGENCIAS = [
     contacto: "+591 77860030",
     email: "a.m.travel@hotmail.com",
     direccion: "Calle Chuquisaca #869",
+    web: "https://amtbolivia.com",
+    instagram: "https://www.instagram.com/am_travelbol",
     logo: "img/logo-cuadrado.svg"
   },
   {
@@ -486,5 +479,5 @@ window.DATOS_AGENCIAS = [
     facebook: "https://www.facebook.com/share/1Euf3qQ4aZ/",
     instagram: "https://www.instagram.com/boliviatourtravel?mdxt=MTZta2hpZjUxa2RuaA==",
     logo: "img/logo-cuadrado.svg"
-  },
+  }
 ];

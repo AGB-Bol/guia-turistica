@@ -74,6 +74,8 @@ window.DATOS_TRANSPORTE = [
     contacto: "+59171527440",
     email: "frecuenciastiticacabolivia@hotmail.com",
     direccion: "Terminal de buses La Paz oficina nro 87",
+    web: "https://www.titicacaboliviabus.com",
+    instagram: "https://www.instagram.com/titicaca_bolivia",
     logo: "img/empresas/titicaca-bolivia.webp"
   },
   {
@@ -92,6 +94,7 @@ window.DATOS_TRANSPORTE = [
     web: "https://cisnebolivia.com/",
     direccion: "CALLE SAGARNAGA ENTRE LINARES Y MURILLO #271",
     facebook: "https://www.facebook.com/Elcisnebus/",
+    instagram: "https://www.instagram.com/cisnebustransportevip",
     logo: "img/empresas/cisne.webp"
-  },
+  }
 ];

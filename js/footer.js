@@ -150,7 +150,8 @@
               <li><a href="transporte.html" class="hover:text-red-400 transition-colors">Transporte Turístico</a></li>
               <li><a href="instituciones.html" class="hover:text-red-400 transition-colors">Instituciones Públicas</a></li>
               <li><a href="embajadas.html" class="hover:text-red-400 transition-colors">Embajadas y Consulados</a></li>
-              <li><a href="servicios-especiales.html" class="hover:text-red-400 transition-colors">Vinos, Café y Artesanías</a></li>
+              <li><a href="gastronomia.html" class="hover:text-red-400 transition-colors">Gastronomía</a></li>
+              <li><a href="servicios-especiales.html" class="hover:text-red-400 transition-colors">Otros Servicios y Artesanías</a></li>
             </ul>
           </div>
 
