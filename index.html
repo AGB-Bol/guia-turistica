@@ -588,10 +588,9 @@
   <!-- ========================================================= -->
   <!-- 10. SECCIÓN RECONOCIMIENTOS                              -->
   <!-- ========================================================= -->
-  <!-- EJEMPLO: los reconocimientos son datos de prueba; sustituir por los reales (con fecha y fuente) o quitar la sección -->
   <section id="reconocimientos" class="bg-emerald-600 border-y-4 border-slate-900 py-16 sm:py-24 scroll-mt-20">
-    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-      <div class="lg:col-span-4">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-2xl">
         <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
           Reconocimientos
         </h2>
@@ -599,23 +598,10 @@
           Distinciones que ponen en valor la trayectoria y los aportes de la Guía Internacional de Turismo y quienes forman parte de nuestra comunidad turística internacional.
         </p>
       </div>
-      <ul class="lg:col-span-8 space-y-8">
-        <li data-ejemplo="reconocimiento" class="border-l-4 border-amber-400 pl-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Feria Internacional TIB</p>
-          <h3 class="text-lg font-bold text-white mt-1">Premio a la Innovación Digital</h3>
-          <p class="text-sm text-emerald-50 mt-1.5 leading-relaxed">Otorgado por la plataforma de directorios turísticos sin intermediarios.</p>
-        </li>
-        <li data-ejemplo="reconocimiento" class="border-l-4 border-amber-400 pl-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Sello de Excelencia TIP</p>
-          <h3 class="text-lg font-bold text-white mt-1">Certificación Operativa 2026</h3>
-          <p class="text-sm text-emerald-50 mt-1.5 leading-relaxed">Aval institucional sobre la seguridad y formalidad de los operadores afiliados.</p>
-        </li>
-        <li data-ejemplo="reconocimiento" class="border-l-4 border-amber-400 pl-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Cámara de Turismo</p>
-          <h3 class="text-lg font-bold text-white mt-1">Reconocimiento al Mérito Turístico</h3>
-          <p class="text-sm text-emerald-50 mt-1.5 leading-relaxed">Distinción por la promoción del turismo receptivo y sostenible en Sudamérica.</p>
-        </li>
-      </ul>
+      <div id="reconocimientos-zona" class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <ul id="reconocimientos-lista" class="lg:col-span-7 space-y-3"></ul>
+        <div id="reconocimientos-escenario" class="hidden lg:block lg:col-span-5 lg:sticky lg:top-24 bg-white rounded-2xl border-2 border-slate-900 shadow-[8px_8px_0_0_#0f172a] p-4"></div>
+      </div>
     </div>
   </section>
 
@@ -693,6 +679,8 @@
   <script src="data/patrocinadores.js"></script>
   <script src="data/instituciones.js"></script>
   <script src="js/empresas-aliados.js"></script>
+  <script src="data/reconocimientos.js"></script>
+  <script src="js/reconocimientos.js"></script>
 
 
   <!-- ========================================================= -->
