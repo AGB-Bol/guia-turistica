@@ -5,7 +5,7 @@
  *   <script src="js/tema.js"></script>
  * Sobrescribe las escalas "red", "amber" y "emerald" de Tailwind (se conservan los
  * nombres para no tocar cada página): todas las clases red-*, amber-* y emerald-*
- * del proyecto usan esta paleta. La franja de la bandera del header usa hex fijos.
+ * del proyecto usan esta paleta.
  */
 (function () {
   if (typeof tailwind === "undefined") return;
