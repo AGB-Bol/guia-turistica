@@ -9,11 +9,21 @@
   var escenario = document.getElementById("reconocimientos-escenario");
   if (!lista || !escenario) return;
 
+  // Variante de presentación: "lista" (por defecto) o "vitrina".
+  // Para previsualizar: index.html?rec=vitrina#reconocimientos
+  var variante = new URLSearchParams(location.search).get("rec") || window.RECONOCIMIENTOS_VARIANTE || "lista";
+
   var datos = (window.DATOS_RECONOCIMIENTOS || []).slice().sort(function (a, b) {
     return a.fechaOrden < b.fechaOrden ? 1 : -1;
   });
   if (!datos.length) return;
   var conjunto = window.FOTO_CONJUNTO_RECONOCIMIENTOS;
+
+  if (variante === "vitrina" && window.RecVitrina) {
+    document.getElementById("reconocimientos-zona").style.display = "none";
+    window.RecVitrina.iniciar(datos, document.getElementById("reconocimientos-vitrina"));
+    return;
+  }
 
   function esc(t) {
     return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
@@ -70,32 +80,25 @@
     capas += '<div class="rec-capa activa" data-capa="conjunto"><img src="' + esc(conjunto.src) + '" alt="' + esc(conjunto.alt) + '" class="rec-img"></div>';
   }
   datos.forEach(function (r) {
-    capas += '<div class="rec-capa" data-capa="' + esc(r.id) + '"><img src="' + esc(r.foto) + '" alt="' + esc(r.alt) + '" loading="lazy" class="rec-img"' + estiloImg(r) + "></div>";
+    capas += '<div class="rec-capa" data-capa="' + esc(r.id) + '"><img src="' + esc(r.foto) + '" alt="' + esc(r.alt) + '" loading="lazy" class="rec-img"' + estiloImg(r) + ">" +
+      (r.provisional ? '<span class="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-slate-900/80 text-white rounded px-2 py-1">Foto provisional</span>' : "") +
+      "</div>";
   });
   escenario.innerHTML =
-    '<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-gradient-to-b from-white to-sky-100">' + capas + "</div>" +
-    '<p id="reconocimientos-pie" class="text-center text-sm font-semibold text-slate-900 mt-3 min-h-[2.5rem]" aria-live="polite"></p>';
+    '<div class="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-gradient-to-b from-white to-sky-100">' + capas + "</div>";
 
-  var pie = document.getElementById("reconocimientos-pie");
   var items = lista.querySelectorAll(".rec-item");
   var capasEl = escenario.querySelectorAll(".rec-capa");
-  var PIE_INICIAL = "Pasa el cursor por un reconocimiento para ampliar su foto";
-  pie.textContent = PIE_INICIAL;
   var temporizador = null;
 
   function mostrar(id) {
     clearTimeout(temporizador);
-    var datosItem = null;
-    datos.forEach(function (r) { if (r.id === id) datosItem = r; });
     capasEl.forEach(function (c) {
       c.classList.toggle("activa", c.getAttribute("data-capa") === (id || "conjunto"));
     });
     items.forEach(function (it) {
       it.classList.toggle("activo", it.getAttribute("data-id") === id);
     });
-    pie.textContent = datosItem
-      ? datosItem.titulo + (datosItem.provisional ? " · foto provisional" : "")
-      : PIE_INICIAL;
   }
 
   items.forEach(function (it) {
