@@ -234,7 +234,7 @@ window.DATOS_INSTITUCIONES = [
     descripcion: "Institución privada sin fines de lucro que representa y fortalece a las empresas operadoras de turismo receptivo e interno de Bolivia. Promueve la calidad de los servicios turísticos, la capacitación, la coordinación del sector y la promoción del destino Bolivia.",
     email: "info@canotur-bolivia.com",
     direccion: "Calle 23 N.º 226, entre Av. Alexander y calle Ramón Arias, Achumani, La Paz, Bolivia.",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/canotur.webp"
   },
   {
     id: "inst-15",
@@ -250,7 +250,7 @@ window.DATOS_INSTITUCIONES = [
     contacto: "591 72516104",
     email: "abaturlapaz@gmail.com",
     facebook: "https://www.facebook.com/profile.php?id=100054251060420&mibextid=wwXIfr",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/abatur-dia-136.webp"
   },
   {
     id: "inst-16",
@@ -264,7 +264,7 @@ window.DATOS_INSTITUCIONES = [
     ciudad: "La Paz",
     descripcion: "Asociación que reúne a guías de turismo y representa sus intereses profesionales. Promueve la capacitación, el fortalecimiento del servicio de guiado y la participación de los guías en el desarrollo de la actividad turística.",
     contacto: "591 67017170",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/guiastur.webp"
   },
   {
     id: "inst-17",

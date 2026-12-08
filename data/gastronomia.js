@@ -77,6 +77,6 @@ window.DATOS_GASTRONOMIA = [
     descripcion: "Emprendimiento gastronómico con temática sueca, especializado en la repostería y la cultura escandinava del Fika en Bolivia.",
     contacto: "591 65630907",
     instagram: "https://www.instagram.com/vikingafika?cnvx=MTJzMnM1bXZ2aDhtZg==",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/vikingacafe-sin-fondo.webp"
   }
 ];
