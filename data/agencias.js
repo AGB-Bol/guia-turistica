@@ -132,7 +132,7 @@ window.DATOS_AGENCIAS = [
     direccion: "Calle Cobija # 25",
     facebook: "https://www.facebook.com/ArgenturBoliviaOficial",
     instagram: "https://www.instagram.com/argentur.bolivia/",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/argentur.webp"
   },
   {
     id: "ag-09",
@@ -188,7 +188,7 @@ window.DATOS_AGENCIAS = [
     facebook: "https://www.facebook.com/PdritoUyuniBolivia?rdid=n2Q5vxdJjRzGTbE1&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1cL1D9T1CN#",
     instagram: "https://www.instagram.com/pdritouyunibolivia?utm_source=qr&igsh=MTR4NnpoZnVjMzNlZQ==",
     web: "https://sajamaexpediciones.com",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/expediciones-sajama.webp"
   },
   {
     id: "ag-12",
@@ -259,7 +259,7 @@ window.DATOS_AGENCIAS = [
     facebook: "https://www.facebook.com/share/19RiDPYfTR/",
     instagram: "https://www.instagram.com/reinadeenin?stkn=Nm9qOTV5azMwazRo",
     web: "https://www.reinadeenin.com",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/eninreina-agencia-de-viajes-y-turismo-s-.webp"
   },
   {
     id: "ag-16",
@@ -366,7 +366,7 @@ window.DATOS_AGENCIAS = [
     email: "misionaltours@hotmail.com",
     direccion: "Rene Moreno 148",
     web: "https://www.misionaltours.com",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/misional-tours.webp"
   },
   {
     id: "ag-22",
@@ -459,7 +459,7 @@ window.DATOS_AGENCIAS = [
     direccion: "Jr. Tarapaca 260 Of. 103",
     facebook: "https://www.facebook.com/share/19U7wBYhvz/",
     instagram: "https://www.instagram.com/amarutours.peru?cplk=MWUzdGlibXMwZXhueA==",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/amaru-tours-eirl.webp"
   },
   {
     id: "ag-27",
@@ -478,6 +478,6 @@ window.DATOS_AGENCIAS = [
     direccion: "Sagarnaga N°334",
     facebook: "https://www.facebook.com/share/1Euf3qQ4aZ/",
     instagram: "https://www.instagram.com/boliviatourtravel?mdxt=MTZta2hpZjUxa2RuaA==",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/bolivia-tour.webp"
   }
 ];

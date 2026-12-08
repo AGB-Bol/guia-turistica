@@ -94,7 +94,7 @@ window.DATOS_HOTELES = [
     web: "https://hostalsajama.com",
     facebook: "https://www.facebook.com/hostalsajama",
     instagram: "https://www.instagram.com/hostalsajama",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/hostal-sajama.webp"
   },
   {
     id: "ht-06",
@@ -130,7 +130,7 @@ window.DATOS_HOTELES = [
     instagram: "https://www.instagram.com/hoteldelvalleazapa?stkn=bTV3d2V2aW1odmoz",
     tiktok: "https://www.tiktok.com/@hoteldelvalleazapa_?_r=1&_t=ZS-9AKwaFy0xoi",
     web: "https://www.hoteldelvalleazapa.cl",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/hotel-del-valle-azapa.webp"
   },
   {
     id: "ht-08",
@@ -147,7 +147,7 @@ window.DATOS_HOTELES = [
     email: "gerencia@hotelbyarmoniascz.com",
     direccion: "Calle Armonia 96",
     web: "https://www.hotelbyarmoniascz.com",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/hotel-by-armonia-santa-cruz.webp"
   },
   {
     id: "ht-09",
@@ -178,6 +178,6 @@ window.DATOS_HOTELES = [
     email: "informaciones@hotelhualimei.com.bo",
     web: "https://www.hotelhualimei.com.bo/",
     direccion: "Calle 21 de Calacoto N.º 8322, San Miguel, La Paz, Bolivia",
-    logo: "img/logo-cuadrado.svg"
+    logo: "img/empresas/hotel-hualimei.webp"
   }
 ];
