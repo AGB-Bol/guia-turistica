@@ -167,7 +167,9 @@
     // Recargar es lo más simple: el original en español siempre está en el HTML y los datos
     var url = new URL(location.href);
     url.searchParams.set('lang', nuevo);
-    location.replace(url.href);
+    if (window.Cargador) window.Cargador.mostrar(nuevo === 'en' ? 'Changing language…' : 'Cambiando idioma…');
+    // Pequeña pausa para que el cargador alcance a pintarse antes de recargar
+    setTimeout(function () { location.replace(url.href); }, 250);
   });
 
   function iniciar() {

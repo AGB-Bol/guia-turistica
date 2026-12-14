@@ -127,6 +127,7 @@
 
   // Imprime un documento HTML usando un iframe oculto
   function imprimir(titulo, cuerpo) {
+    if (window.Cargador) window.Cargador.mostrar(window.Idioma && Idioma.actual === 'en' ? 'Preparing PDF…' : 'Preparando PDF…');
     var viejo = document.getElementById('pdf-guia-frame');
     if (viejo) viejo.remove();
     var f = document.createElement('iframe');
@@ -144,6 +145,7 @@
     function lanzar() {
       if (lanzado) return;
       lanzado = true;
+      if (window.Cargador) window.Cargador.ocultar();
       try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.print(); }
     }
     // Esperar a que carguen los logos (máx. 2,5 s)
