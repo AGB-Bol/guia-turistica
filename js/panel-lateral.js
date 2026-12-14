@@ -65,7 +65,9 @@
       ],
       qr: 'img/panel/gamlp-welcome-center.webp',
       qrTexto: 'Welcome Center · Información turística',
-      qrAncho: 'cartel'
+      qrAncho: 'cartel',
+      // Misma dirección que codifica el QR; si cambia la imagen, actualizar aquí.
+      enlaceWeb: { texto: 'Ir al Welcome Center', url: 'https://lapaz.bo/welcome-center/' }
     },
     {
       // PROVISIONAL: logo y texto tomados como referencia del aliado «Tourism and Society Think Tank»
@@ -118,6 +120,7 @@
     '#plg-modal .plg-m-enlace{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:.4rem;margin-top:.4rem;padding:.55rem .9rem;border:2px solid #0f172a;border-radius:12px;background:#96CEEA;font-size:.8rem;font-weight:800}',
     '#plg-modal .plg-m-enlace:hover{background:#6FBBE0}',
     '#plg-modal .plg-m-enlace:focus-visible{outline:3px solid #2E5C7C;outline-offset:2px}',
+    '#plg-modal .plg-m-web{text-align:center;margin-top:.5rem}',
     '@media (prefers-reduced-motion:reduce){.plg-circulo,#plg-overlay,#plg-modal{transition:none}}'
   ].join('\n');
 
@@ -188,7 +191,7 @@
     overlay.addEventListener('click', function (ev) { if (ev.target === overlay) cerrarModal(); });
     modal.addEventListener('click', function (ev) {
       if (ev.target.closest('.plg-m-cerrar')) return cerrarModal();
-      var a = ev.target.closest('.plg-m-enlace');
+      var a = ev.target.closest('.plg-m-enlace[data-destino]');
       if (a) abrirModal(a.getAttribute('data-destino'), true);
     });
 
@@ -213,6 +216,10 @@
       '<div class="plg-m-txt">' + e.parrafos.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
       (e.qr
         ? '<figure class="plg-m-qr' + (e.qrAncho === 'cartel' ? ' plg-cartel' : '') + '"><img src="' + esc(e.qr) + '" alt="Código QR: ' + esc(e.etiqueta) + '"><figcaption>' + esc(e.qrTexto || '') + '</figcaption></figure>'
+        : '') +
+      (e.enlaceWeb
+        ? '<div class="plg-m-web"><a class="plg-m-enlace" href="' + esc(e.enlaceWeb.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.enlaceWeb.texto) +
+          ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>'
         : '') +
       (e.enlaceA
         ? '<button type="button" class="plg-m-enlace" data-destino="' + esc(e.enlaceA.destino) + '">' + esc(e.enlaceA.texto) +
