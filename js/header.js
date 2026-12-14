@@ -44,7 +44,7 @@
           >
         </div>
         <span translate="no" class="font-display font-extrabold text-sm sm:text-lg leading-tight tracking-tight text-slate-900 uppercase">
-          Guía <span class="text-red-700">Internacional</span>
+          ${window.Idioma && window.Idioma.actual === "en" ? 'International <span class="text-red-700">Guide</span>' : 'Guía <span class="text-red-700">Internacional</span>'}
         </span>
       </a>
 

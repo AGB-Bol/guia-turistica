@@ -92,7 +92,7 @@
               >
               <div class="flex flex-col">
                 <span translate="no" class="font-display font-extrabold text-lg tracking-tight text-white uppercase">
-                  Guía <span class="text-amber-400">Internacional</span>
+                  ${window.Idioma && window.Idioma.actual === "en" ? 'International <span class="text-amber-400">Guide</span>' : 'Guía <span class="text-amber-400">Internacional</span>'}
                 </span>
                 <span class="text-[10px] text-slate-400 font-mono uppercase tracking-widest">Bolivia · Edición Digital</span>
               </div>
