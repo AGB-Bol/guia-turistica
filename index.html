@@ -58,6 +58,8 @@
       display: none;
     }
   </style>
+  <script src="js/idioma-en.js"></script>
+  <script src="js/idioma.js"></script>
 </head>
 <body class="bg-[#FFFCF2] text-slate-800 antialiased selection:bg-red-600 selection:text-white">
 
@@ -756,7 +758,7 @@
           }, 2500);
         }
       }).catch(() => {
-        alert("Enlace: " + url);
+        alert(window.Idioma ? Idioma.t("Enlace: " + url) : "Enlace: " + url);
       });
     };
 

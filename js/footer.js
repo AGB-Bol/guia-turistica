@@ -91,7 +91,7 @@
                 class="h-10 w-auto max-w-[160px] object-contain transition-transform group-hover:scale-105"
               >
               <div class="flex flex-col">
-                <span class="font-display font-extrabold text-lg tracking-tight text-white uppercase">
+                <span translate="no" class="font-display font-extrabold text-lg tracking-tight text-white uppercase">
                   Guía <span class="text-amber-400">Internacional</span>
                 </span>
                 <span class="text-[10px] text-slate-400 font-mono uppercase tracking-widest">Bolivia · Edición Digital</span>

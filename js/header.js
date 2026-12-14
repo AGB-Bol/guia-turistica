@@ -43,7 +43,7 @@
             class="h-10 w-auto max-w-[170px] object-contain transition-transform group-hover:scale-105"
           >
         </div>
-        <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 uppercase">
+        <span translate="no" class="font-display font-extrabold text-sm sm:text-lg leading-tight tracking-tight text-slate-900 uppercase">
           Guía <span class="text-red-700">Internacional</span>
         </span>
       </a>
@@ -90,6 +90,11 @@
 
       <!-- Acción & Botón Mobile -->
       <div class="flex items-center gap-3">
+        <!-- Selector de idioma (lo maneja js/idioma.js) -->
+        <div role="group" aria-label="Idioma / Language" translate="no" class="flex rounded-lg border-2 border-slate-900 overflow-hidden text-xs font-extrabold text-slate-900">
+          <button type="button" data-idioma="es" lang="es" title="Español" class="px-2 py-1.5">ES</button>
+          <button type="button" data-idioma="en" lang="en" title="English" class="px-2 py-1.5 border-l-2 border-slate-900">EN</button>
+        </div>
         <a href="${targetCtaHref}" class="hidden sm:inline-flex bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs px-4 py-2 rounded-lg border-2 border-slate-900 active:scale-[0.97] transition duration-150">
           ${ctaText}
         </a>

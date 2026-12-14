@@ -31,7 +31,7 @@
   }
 
   function fecha() {
-    return new Date().toLocaleDateString('es-BO', { day: '2-digit', month: 'long', year: 'numeric' });
+    return new Date().toLocaleDateString(window.Idioma && Idioma.actual === 'en' ? 'en-US' : 'es-BO', { day: '2-digit', month: 'long', year: 'numeric' });
   }
 
   function ubicacion(it) {
@@ -138,6 +138,7 @@
     doc.open();
     doc.write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>' + esc(titulo) + '</title><style>' + CSS + '</style></head><body>' + cuerpo + '</body></html>');
     doc.close();
+    if (window.Idioma) { doc.title = Idioma.t(titulo); Idioma.aplicar(doc.body); }
 
     var lanzado = false;
     function lanzar() {
